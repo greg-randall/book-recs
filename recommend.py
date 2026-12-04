@@ -5,9 +5,7 @@ The full list and the data behind it are saved in results/; nothing but the read
 
 import argparse
 import contextlib
-import csv
 import json
-import random
 import re
 import sys
 import time
@@ -24,7 +22,6 @@ from resolve import EXIT_STATUS, SOURCES, resolve
 
 HERE = Path(__file__).resolve().parent
 RESULTS_DIR = HERE / "results"
-LIST_PATH = HERE / "data" / "npr-top-100-sff.csv"
 
 
 def _slug(text: str) -> str:
@@ -122,32 +119,20 @@ def recommend(screen: Console, title: str, author: str | None, picks: dict, show
     return 0
 
 
-def random_books(path: Path, count: int, seed: int) -> list[tuple[str, str]]:
-    """`count` (title, author) pairs of the list, chosen at random, in list order. The same seed repeats them."""
-    with open(path, encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle))
-    chosen = random.Random(seed).sample(rows, min(count, len(rows)))
-    return [(r["lookup_title"], r["lookup_author"]) for r in sorted(chosen, key=lambda r: int(r["rank"]))]
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("title", nargs="*", help="book title")
+    parser.add_argument("title", nargs="+", help="book title")
     parser.add_argument("-a", "--author", help="author name, to narrow the search")
     parser.add_argument("--pick", action="append", default=[], metavar="source=id",
                         help="use the book with this id in this source; may be given once for each source")
-    parser.add_argument("--random", type=int, metavar="N", help="instead of a title: N books from NPR's top 100")
-    parser.add_argument("--seed", type=int, help="with --random: repeat an earlier choice")
     parser.add_argument("--top", type=int, default=25, help="books to show on screen (default 25)")
     parser.add_argument("--all", action="store_true", help="show every book on screen")
     parser.add_argument("--fresh", action="store_true", help="ask the sites again instead of using saved replies")
     args = parser.parse_args(argv)
     replies.FRESH = args.fresh
     title = " ".join(args.title).strip()
-    if bool(title) == bool(args.random):
-        parser.error("give a book title, or --random N")
-    if args.random and (args.author or args.pick):
-        parser.error("--random chooses the books, so leave out --author and --pick")
+    if not title:
+        parser.error("give a book title")
     names = [source.NAME for source in SOURCES]
     picks = {}
     for pick in args.pick:
@@ -156,22 +141,7 @@ def main(argv: list[str] | None = None) -> int:
             parser.error(f"--pick must be source=id, once each, with a source from {', '.join(names)}: {pick!r}")
         picks[name] = book_id
     screen = Console(file=sys.stdout)
-    shown = None if args.all else args.top
-    if title:
-        return recommend(screen, title, args.author, picks, shown)
-    seed = random.randrange(100000) if args.seed is None else args.seed
-    books = random_books(LIST_PATH, args.random, seed)
-    screen.print(f"{len(books)} books from NPR's list, seed {seed}.", highlight=False)
-    failed = 0
-    for number, (title, author) in enumerate(books, 1):
-        screen.print(f"\n===== {number} of {len(books)}", highlight=False)
-        try:
-            failed += recommend(screen, title, author, {}, shown) != 0
-        except Exception as error:  # one book failing must not lose the rest
-            failed += 1
-            screen.print(f"{title} failed: {type(error).__name__}: {error}", markup=False)
-    screen.print(f"\n{len(books) - failed} of {len(books)} books gave a list.", highlight=False)
-    return 1 if failed else 0
+    return recommend(screen, title, args.author, picks, None if args.all else args.top)
 
 
 if __name__ == "__main__":

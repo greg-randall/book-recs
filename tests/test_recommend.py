@@ -62,13 +62,8 @@ def test_a_book_nobody_finds(sites, capsys):
     assert recommend.main(["Nothing"]) == 1 and "No list" in capsys.readouterr().out
 
 
-def test_random_books_repeat_with_a_seed():
-    assert recommend.random_books(recommend.LIST_PATH, 3, 7) == recommend.random_books(recommend.LIST_PATH, 3, 7)
-    assert len(recommend.random_books(recommend.LIST_PATH, 500, 1)) == 100
-
-
 @pytest.mark.parametrize("argv", [
-    [], ["Dune", "--random", "2"], ["--random", "2", "-a", "x"], ["Dune", "--pick", "z=1"]])
+    [], [" "], ["Dune", "--pick", "z=1"]])
 def test_bad_arguments(sites, argv):
     with pytest.raises(SystemExit):
         recommend.main(argv)

@@ -79,12 +79,6 @@ It is developed and tested on Python 3.10.
 
 **Always give the author with `-a`.** Many books share a title, and the sites also list study guides, adaptations and other books under similar names, so a title alone can find the wrong book or none at all. `--all` shows the whole list on screen.
 
-To try random books from NPR's 2011 reader poll of the top 100 science fiction and fantasy books:
-
-```
-python3 recommend.py --random 10
-```
-
 # Part 2: For the interested
 
 ## How a lookup works
@@ -120,7 +114,6 @@ This is the one to use. It looks the book up, combines the lists and shows the r
 |---|---|
 | `-a`, `--author` | Narrow the search by author |
 | `--top N`, `--all` | How many books to show on screen (25 unless you say) |
-| `--random N`, `--seed S` | N random books from `data/npr-top-100-sff.csv`; the seed repeats a choice. Where NPR lists a series, the `lookup_title` column names the book looked up, usually the first, chosen by hand |
 | `--pick source=id` | Choose the book when the sites disagree |
 | `--fresh` | Ask the sites again instead of using saved replies |
 
@@ -159,8 +152,6 @@ python3 recommend.py "Gone" -a "Michael Grant" --pick goodreads=<id>
 | `unconfirmed` | Only one site found anything | 0 |
 | `disagreement` | No book has a majority; nothing was fetched | 2 |
 | `failed` | No site found the book, or a `--pick` id was not found | 1 |
-
-With `--random`, the exit code is 1 if any of the books gave no list.
 
 Agreement is not proof: every site may favour a famous book when you meant an obscure one with the same title.
 
