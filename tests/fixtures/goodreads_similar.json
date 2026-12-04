@@ -1,0 +1,453 @@
+{
+ "data": {
+  "getSimilarBooks": {
+   "totalCount": 101,
+   "pageInfo": {
+    "hasNextPage": true,
+    "nextPageToken": "eyJuZXh0X3BhZ2UiOjJ9"
+   },
+   "edges": [
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.DEkFEMTVAOxkOWnD",
+      "legacyId": 211721806,
+      "title": "Dungeon Crawler Carl",
+      "webUrl": "https://www.goodreads.com/book/show/211721806-dungeon-crawler-carl",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Matt Dinniman"
+       }
+      },
+      "stats": {
+       "averageRating": 4.33,
+       "ratingsCount": 297393
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.J5yQ8RIgwvPeAvVm",
+      "legacyId": 238226942,
+      "title": "Yesteryear",
+      "webUrl": "https://www.goodreads.com/book/show/238226942-yesteryear",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Caro Claire Burke"
+       }
+      },
+      "stats": {
+       "averageRating": 3.78,
+       "ratingsCount": 976770
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.oK9d4jO46DrSz2JP",
+      "legacyId": 212393364,
+      "title": "Carl's Doomsday Scenario",
+      "webUrl": "https://www.goodreads.com/book/show/212393364-carl-s-doomsday-scenario",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Matt Dinniman"
+       }
+      },
+      "stats": {
+       "averageRating": 4.38,
+       "ratingsCount": 213566
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.csehTwhl0N12ZqHg",
+      "legacyId": 211721809,
+      "title": "The Dungeon Anarchist's Cookbook",
+      "webUrl": "https://www.goodreads.com/book/show/211721809-the-dungeon-anarchist-s-cookbook",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Matt Dinniman"
+       }
+      },
+      "stats": {
+       "averageRating": 4.28,
+       "ratingsCount": 172045
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v1.Yb-YrAzMdnlhXDSTWxd8pQ",
+      "legacyId": 15839976,
+      "title": "Red Rising",
+      "webUrl": "https://www.goodreads.com/book/show/15839976-red-rising",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Pierce Brown"
+       }
+      },
+      "stats": {
+       "averageRating": 4.25,
+       "ratingsCount": 864972
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.LCw_JWzlduoipDpS",
+      "legacyId": 223001257,
+      "title": "The Correspondent",
+      "webUrl": "https://www.goodreads.com/book/show/223001257-the-correspondent",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Virginia      Evans"
+       }
+      },
+      "stats": {
+       "averageRating": 4.39,
+       "ratingsCount": 797690
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.FjyqJA2jjHgLZBGE",
+      "legacyId": 220772908,
+      "title": "The Gate of the Feral Gods",
+      "webUrl": "https://www.goodreads.com/book/show/220772908-the-gate-of-the-feral-gods",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Matt Dinniman"
+       }
+      },
+      "stats": {
+       "averageRating": 4.46,
+       "ratingsCount": 144325
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.gyfnXVcCqwQ_feki",
+      "legacyId": 228820257,
+      "title": "The Calamity Club",
+      "webUrl": "https://www.goodreads.com/book/show/228820257-the-calamity-club",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Kathryn Stockett"
+       }
+      },
+      "stats": {
+       "averageRating": 4.59,
+       "ratingsCount": 444819
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.g-gn9E8FNUq1oj0v",
+      "legacyId": 220772913,
+      "title": "The Butcher's Masquerade",
+      "webUrl": "https://www.goodreads.com/book/show/220772913-the-butcher-s-masquerade",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Matt Dinniman"
+       }
+      },
+      "stats": {
+       "averageRating": 4.63,
+       "ratingsCount": 122407
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v1.g8zci2SMZuR6SH3IcUR8QQ",
+      "legacyId": 18966819,
+      "title": "Golden Son",
+      "webUrl": "https://www.goodreads.com/book/show/18966819-golden-son",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Pierce Brown"
+       }
+      },
+      "stats": {
+       "averageRating": 4.5,
+       "ratingsCount": 524042
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.cdWDh99ZL7l-dHwf",
+      "legacyId": 231127044,
+      "title": "Mad Mabel",
+      "webUrl": "https://www.goodreads.com/book/show/231127044-mad-mabel",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Sally Hepworth"
+       }
+      },
+      "stats": {
+       "averageRating": 4.33,
+       "ratingsCount": 386695
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.ql7JWR779B8pO2DG",
+      "legacyId": 242376245,
+      "title": "Theo of Golden",
+      "webUrl": "https://www.goodreads.com/book/show/242376245-theo-of-golden",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Allen  Levi"
+       }
+      },
+      "stats": {
+       "averageRating": 4.3,
+       "ratingsCount": 522970
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.FgFEd_OsfKSbsWie",
+      "legacyId": 220772912,
+      "title": "The Eye of the Bedlam Bride",
+      "webUrl": "https://www.goodreads.com/book/show/220772912-the-eye-of-the-bedlam-bride",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Matt Dinniman"
+       }
+      },
+      "stats": {
+       "averageRating": 4.55,
+       "ratingsCount": 100202
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.CFTDQnB5B9NHgO84",
+      "legacyId": 228928465,
+      "title": "A Parade of Horribles",
+      "webUrl": "https://www.goodreads.com/book/show/228928465-a-parade-of-horribles",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Matt Dinniman"
+       }
+      },
+      "stats": {
+       "averageRating": 4.55,
+       "ratingsCount": 106419
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v1.BFHx20VfBthOetS1i0U_9g",
+      "legacyId": 18966806,
+      "title": "Morning Star",
+      "webUrl": "https://www.goodreads.com/book/show/18966806-morning-star",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Pierce Brown"
+       }
+      },
+      "stats": {
+       "averageRating": 4.55,
+       "ratingsCount": 439682
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.mx_whiKLg29fHN95",
+      "legacyId": 220817728,
+      "title": "Atmosphere",
+      "webUrl": "https://www.goodreads.com/book/show/220817728-atmosphere",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Taylor Jenkins Reid"
+       }
+      },
+      "stats": {
+       "averageRating": 4.3,
+       "ratingsCount": 872873
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.3ZBvKA7cA7t8rKEh",
+      "legacyId": 231126887,
+      "title": "This Story Might Save Your Life",
+      "webUrl": "https://www.goodreads.com/book/show/231126887-this-story-might-save-your-life",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Tiffany Crum"
+       }
+      },
+      "stats": {
+       "averageRating": 3.85,
+       "ratingsCount": 204892
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.bS7DbDfHs8ESybvM",
+      "legacyId": 232497556,
+      "title": "This Inevitable Ruin",
+      "webUrl": "https://www.goodreads.com/book/show/232497556-this-inevitable-ruin",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Matt Dinniman"
+       }
+      },
+      "stats": {
+       "averageRating": 4.59,
+       "ratingsCount": 83490
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.wSCjQ48mIMC21BMj",
+      "legacyId": 231127223,
+      "title": "Wild Dark Shore",
+      "webUrl": "https://www.goodreads.com/book/show/231127223-wild-dark-shore",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Charlotte McConaghy"
+       }
+      },
+      "stats": {
+       "averageRating": 3.91,
+       "ratingsCount": 165405
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.YMzpqJX06R_A-EAw",
+      "legacyId": 251172932,
+      "title": "Threshing Day",
+      "webUrl": "https://www.goodreads.com/book/show/251172932-threshing-day",
+      "details": {
+       "language": {
+        "name": "English"
+       }
+      },
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Rebecca Yarros"
+       }
+      },
+      "stats": {
+       "averageRating": 4.39,
+       "ratingsCount": 408170
+      }
+     }
+    }
+   ]
+  }
+ }
+}

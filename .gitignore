@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+
+# backups and archives
+*.zip
+
+# test output, logs, generated lists, caches
+scratch/
+results/
+.ruff_cache/
+__pycache__/
+
+# pages fetched with the browser
+cache/
+.pytest_cache/

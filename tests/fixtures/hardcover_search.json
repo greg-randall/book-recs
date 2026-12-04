@@ -1,0 +1,804 @@
+{
+ "data": {
+  "search": {
+   "results": {
+    "facet_counts": [],
+    "found": 4,
+    "hits": [
+     {
+      "document": {
+       "activities_count": 1,
+       "alternative_titles": [
+        "Summary of Andy Weir’s Project Hail Mary"
+       ],
+       "author_names": [
+        "Milkyway Media"
+       ],
+       "book_category_id": 1,
+       "compilation": false,
+       "content_warnings": [],
+       "contribution_specializations": [],
+       "contribution_types": [
+        "Author"
+       ],
+       "contributions": [
+        {
+         "author": {
+          "id": 282850,
+          "image": {},
+          "name": "Milkyway Media",
+          "slug": "milkyway-media"
+         },
+         "contribution": "Author",
+         "contributor_role_blurb": "The author of a written work.",
+         "contributor_role_id": 1,
+         "contributor_role_name": "Author",
+         "contributor_specialization_blurb": null,
+         "contributor_specialization_id": null,
+         "contributor_specialization_name": null,
+         "primary": true
+        }
+       ],
+       "cover_color": "Gold",
+       "description": "Buy now to get the main key ideas from Andy Weir’s Project Hail Mary Out in the vast and endless darkness of space, after a thirteen-year journey, the last thing Ryland Grace expected was company. Project Hail Mary (2021) follows the brave and jaw-dropping expeditions of the astronaut as he attempts to save Earth from an alien life form that threatens to consume its only heat source: the sun. Grace not only finds his own courage, but he experiences the deep bond of friendship that stretches across all distances and rises beyond all differences.",
+       "featured_series": {},
+       "genres": [],
+       "has_audiobook": false,
+       "has_ebook": false,
+       "id": "510290",
+       "image": {
+        "color": "#f7a012",
+        "color_name": "Gold",
+        "height": 193,
+        "id": 631599,
+        "url": "https://assets.hardcover.app/edition/30462293/content.jpeg",
+        "width": 128
+       },
+       "isbns": [],
+       "lists_count": 0,
+       "moods": [],
+       "prompts_count": 0,
+       "rating": 0.0,
+       "ratings_count": 0,
+       "release_date": "2021-08-26",
+       "release_year": 2021,
+       "reviews_count": 0,
+       "series_ids": [],
+       "series_names": [],
+       "slug": "summary-of-andy-weir-s-project-hail-mary",
+       "tags": [],
+       "title": "Summary of Andy Weir’s Project Hail Mary",
+       "users_count": 1,
+       "users_read_count": 0
+      },
+      "highlight": {
+       "alternative_titles": [
+        {
+         "matched_tokens": [
+          "Andy",
+          "Weir",
+          "Project",
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "Summary of <mark>Andy</mark> <mark>Weir</mark>’s <mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark>"
+        }
+       ],
+       "title": {
+        "matched_tokens": [
+         "Andy",
+         "Weir",
+         "Project",
+         "Hail",
+         "Mary"
+        ],
+        "snippet": "Summary of <mark>Andy</mark> <mark>Weir</mark>’s <mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark>"
+       }
+      },
+      "highlights": [
+       {
+        "field": "title",
+        "matched_tokens": [
+         "Andy",
+         "Weir",
+         "Project",
+         "Hail",
+         "Mary"
+        ],
+        "snippet": "Summary of <mark>Andy</mark> <mark>Weir</mark>’s <mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark>"
+       },
+       {
+        "field": "alternative_titles",
+        "indices": [
+         0
+        ],
+        "matched_tokens": [
+         [
+          "Andy",
+          "Weir",
+          "Project",
+          "Hail",
+          "Mary"
+         ]
+        ],
+        "snippets": [
+         "Summary of <mark>Andy</mark> <mark>Weir</mark>’s <mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark>"
+        ]
+       }
+      ],
+      "text_match": 2893615481309102122,
+      "text_match_info": {
+       "best_field_score": "5523300679680",
+       "best_field_weight": 5,
+       "fields_matched": 2,
+       "num_tokens_dropped": 0,
+       "score": "2893615481309102122",
+       "tokens_matched": 5,
+       "typo_prefix_score": 1
+      }
+     },
+     {
+      "document": {
+       "activities_count": 22683,
+       "alternative_titles": [
+        "Project Hail Mary",
+        "Spasitel",
+        "Proyecto Hail Mary",
+        "Operaatio Ave Maria",
+        "Der Astronaut",
+        "Projet Dernière Chance",
+        "プロジェクト・ヘイル・メアリー 下",
+        "Posledná šanca",
+        "Uppdrag Hail Mary",
+        "Projeto Hail Mary — Edição de Colecionador",
+        "Projet dernière chance",
+        "Projeto Hail Mary — Edição de Colecionador Especial",
+        "Projeto Hail Mary — Edição de Filme",
+        "프로젝트 헤일메리",
+        "প্রজেক্ট হেইল মেরি",
+        "Projeto Hail Mary",
+        "Проектът „Аве Мария“",
+        "挽救计划",
+        "Devoradores de estrelas",
+        "L'ultima missione: Project Hail Mary",
+        "Project Hail Mary - Proyek Hail Mary",
+        "Projekt Hail Mary",
+        "Проектът \"Аве Мария\"",
+        "Proiectul Hail Mary",
+        "Proyecto Hail Mary / Project Hail Mary",
+        "Проект «Аве Мария»",
+        "โปรเจกต์เฮลแมรี ภารกิจกู้สุริยะ",
+        "A Hail Mary-küldetés",
+        "Project Hail Mary (Deluxe Edition): A Novel",
+        "Projecte Hail Mary",
+        "Проєкт «Аве Марія»",
+        "Ave Maria",
+        "Project Hail Mary MP3-CD",
+        "Projet Dernière chance",
+        "Sứ mệnh Hail Mary",
+        "פרויקט הייל מרי",
+        "Αποστολή Χαίρε Μαρία",
+        "極限返航",
+        "Projekt Spasitelj",
+        "プロジェクト・ヘイル・メアリー　上",
+        "Project Hail Mary: A Novel",
+        "Проект \"Аве Мария\"",
+        "Kurtuluş Projesi"
+       ],
+       "author_names": [
+        "Andy Weir"
+       ],
+       "book_category_id": 1,
+       "compilation": false,
+       "content_warnings": [
+        "Death",
+        "Medical content",
+        "Injury/Injury detail",
+        "Drug use",
+        "Fire/Fire injury",
+        "suicide",
+        "confinement",
+        "Grief",
+        "Cannibalism",
+        "Alcohol"
+       ],
+       "contribution_specializations": [],
+       "contribution_types": [
+        "Author"
+       ],
+       "contributions": [
+        {
+         "author": {
+          "id": 123645,
+          "image": {
+           "color": "#a2a2a2",
+           "color_name": "Silver",
+           "height": 2751,
+           "id": 5806596,
+           "url": "https://assets.hardcover.app/author/123645/179054cb-312e-4ff3-876d-e6eea15cbe2a.jpg",
+           "width": 2751
+          },
+          "name": "Andy Weir",
+          "slug": "andy-weir"
+         },
+         "contribution": "Author",
+         "contributor_role_blurb": "The author of a written work.",
+         "contributor_role_id": 1,
+         "contributor_role_name": "Author",
+         "contributor_specialization_blurb": null,
+         "contributor_specialization_id": null,
+         "contributor_specialization_name": null,
+         "primary": true
+        }
+       ],
+       "cover_color": "Brown",
+       "description": "Ryland Grace is the sole survivor on a desperate, last-chance mission—and if he fails, humanity and the earth itself will perish.\n\nExcept that right now, he doesn’t know that. He can’t even remember his own name, let alone the nature of his assignment or how to complete it.\n\nAll he knows is that he’s been asleep for a very, very long time. And he’s just been awakened to find himself millions of miles from home, with nothing but two corpses for company.\n\nHis crewmates dead, his memories fuzzily returning, Ryland realizes that an impossible task now confronts him. Hurtling through space on this tiny ship, it’s up to him to puzzle out an impossible scientific mystery—and conquer an extinction-level threat to our species.\n\nAnd with the clock ticking down and the nearest human being light-years away, he’s got to do it all alone.\n\nOr does he? ",
+       "featured_series": {},
+       "genres": [
+        "Science Fiction",
+        "Space",
+        "Adventure",
+        "Hard Science Fiction",
+        "Sci-fi"
+       ],
+       "has_audiobook": true,
+       "has_ebook": true,
+       "id": "427578",
+       "image": {
+        "color": "#8b640a",
+        "color_name": "Brown",
+        "height": 1500,
+        "id": 1334410,
+        "url": "https://assets.hardcover.app/editions/3274049/8741341047797682-91mYu67RfUL._SL1500_.jpg",
+        "width": 994
+       },
+       "isbns": [
+        "802427678X",
+        "9788024276786",
+        "0593598652",
+        "9780593598658",
+        "8418037121",
+        "9788418037122",
+        "8804737077",
+        "9788804737070",
+        "9523519999",
+        "9789523519992",
+        "383715565X",
+        "9783837155655",
+        "237434374X",
+        "9791028117955",
+        "8852153942",
+        "9788852153945",
+        "8056625313",
+        "9788056625316",
+        "9189298314",
+        "9789189298316",
+        "989577964X",
+        "9789895779642",
+        "9189087941",
+        "9789189087941",
+        "9791028118716",
+        "9791028119676",
+        "9895779704",
+        "9789895779703",
+        "8418037016",
+        "9788418037016",
+        "9895776454",
+        "9789895776450",
+        "8925588730",
+        "9788925588735",
+        "147358258X",
+        "9781473582583",
+        "9848801375",
+        "9789848801376",
+        "989577351X",
+        "9789895773510",
+        "1529940389",
+        "9781529940381",
+        "8804788755",
+        "9788804788751",
+        "3837155668",
+        "9783837155662",
+        "7544787354",
+        "9787544787352",
+        "8771718214",
+        "9788771718218",
+        "3453324323",
+        "9783453324329",
+        "6586080932",
+        "9786586080933",
+        "8804812842",
+        "9788804812845",
+        "9401617597",
+        "9789401617598",
+        "6020687740",
+        "9786020687742",
+        "9189298322",
+        "9789189298323",
+        "9798217299461",
+        "8328728907",
+        "9788328728905",
+        "6190300588",
+        "9786190300588",
+        "8418037024",
+        "9788418037023",
+        "6064310995",
+        "9786064310996",
+        "1603935479",
+        "9781603935470",
+        "1867568136",
+        "9781867568131",
+        "5171360081",
+        "9785171360085",
+        "8328716801",
+        "9788328716803",
+        "8835723493",
+        "9788835723493",
+        "9895773501",
+        "9789895773503",
+        "6162876063",
+        "9786162876066",
+        "9585297582",
+        "9789585297586",
+        "9634701949",
+        "9789634701941",
+        "3453321340",
+        "9783453321342",
+        "9798217374274",
+        "1529100623",
+        "9781529100624",
+        "9791028128623",
+        "8410254301",
+        "9788410254305",
+        "8328740699",
+        "9788328740693",
+        "6178056699",
+        "9786178056698",
+        "0593135210",
+        "9780593135211",
+        "9916170967",
+        "9789916170960",
+        "8328716720",
+        "9788328716728",
+        "171363029X",
+        "9781713630296",
+        "9523519697",
+        "9789523519695",
+        "9401614083",
+        "9789401614085",
+        "9604848291",
+        "9789604848294",
+        "0593135202",
+        "9780593135204",
+        "855651121X",
+        "9788556511218",
+        "1529157463",
+        "9781529157468",
+        "9576587204",
+        "9789576587207",
+        "059335527X",
+        "9780593355275",
+        "1529100615",
+        "9781529100617",
+        "6557822519",
+        "9786557822517",
+        "9533421878",
+        "9789533421872",
+        "0593395565",
+        "9780593395561",
+        "3641272831",
+        "9783641272838",
+        "8771718206",
+        "9788771718201",
+        "9401614075",
+        "9789401614078",
+        "0593135229",
+        "9780593135228",
+        "918958547X",
+        "9789189585478",
+        "3453322835",
+        "9783453322837",
+        "8413148464",
+        "9788413148465",
+        "1804953695",
+        "9781804953693",
+        "5171582726",
+        "9785171582722",
+        "6257442397",
+        "9786257442398"
+       ],
+       "lists_count": 4010,
+       "moods": [
+        "Adventurous",
+        "funny",
+        "hopeful",
+        "emotional",
+        "tense",
+        "inspiring",
+        "informative",
+        "mysterious",
+        "lighthearted",
+        "reflective"
+       ],
+       "pages": 476,
+       "prompts_count": 29,
+       "rating": 4.510688216892596,
+       "ratings_count": 9590,
+       "release_date": "2021-01-01",
+       "release_year": 2021,
+       "reviews_count": 1158,
+       "series_ids": [],
+       "series_names": [],
+       "slug": "project-hail-mary",
+       "subtitle": "A Novel",
+       "tags": [
+        "Loveable Characters",
+        "Strong Character Development",
+        "A mix driven",
+        "Diverse Characters",
+        "Not Diverse Characters",
+        "Plot driven",
+        "Weak Character Development",
+        "Character driven",
+        "Unloveable Characters",
+        "fiction"
+       ],
+       "title": "Project Hail Mary",
+       "users_count": 20377,
+       "users_read_count": 13323
+      },
+      "highlight": {
+       "alternative_titles": [
+        {
+         "matched_tokens": [
+          "Project",
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "<mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark>"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Spasitel"
+        },
+        {
+         "matched_tokens": [
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "Proyecto <mark>Hail</mark> <mark>Mary</mark>"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Operaatio Ave Maria"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Der Astronaut"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Projet Dernière Chance"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "プロジェクト・ヘイル・メアリー 下"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Posledná šanca"
+        },
+        {
+         "matched_tokens": [
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "Uppdrag <mark>Hail</mark> <mark>Mary</mark>"
+        },
+        {
+         "matched_tokens": [
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "Projeto <mark>Hail</mark> <mark>Mary</mark> — Edição de Colecionador"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Projet dernière chance"
+        },
+        {
+         "matched_tokens": [
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "Projeto <mark>Hail</mark> <mark>Mary</mark> — Edição de Colecionador Especial"
+        },
+        {
+         "matched_tokens": [
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "Projeto <mark>Hail</mark> <mark>Mary</mark> — Edição de Filme"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "프로젝트 헤일메리"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "প্রজেক্ট হেইল মেরি"
+        },
+        {
+         "matched_tokens": [
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "Projeto <mark>Hail</mark> <mark>Mary</mark>"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Проектът „Аве Мария“"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "挽救计划"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Devoradores de estrelas"
+        },
+        {
+         "matched_tokens": [
+          "Project",
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "L'ultima missione: <mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark>"
+        },
+        {
+         "matched_tokens": [
+          "Project",
+          "Hail",
+          "Mary",
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "<mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark> - Proyek <mark>Hail</mark> <mark>Mary</mark>"
+        },
+        {
+         "matched_tokens": [
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "Projekt <mark>Hail</mark> <mark>Mary</mark>"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Проектът \"Аве Мария\""
+        },
+        {
+         "matched_tokens": [
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "Proiectul <mark>Hail</mark> <mark>Mary</mark>"
+        },
+        {
+         "matched_tokens": [
+          "Hail",
+          "Mary",
+          "Project",
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "Proyecto <mark>Hail</mark> <mark>Mary</mark> / <mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark>"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Проект «Аве Мария»"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "โปรเจกต์เฮลแมรี ภารกิจกู้สุริยะ"
+        },
+        {
+         "matched_tokens": [
+          "Hail"
+         ],
+         "snippet": "A <mark>Hail</mark> Mary-küldetés"
+        },
+        {
+         "matched_tokens": [
+          "Project",
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "<mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark> (Deluxe Edition): A Novel"
+        },
+        {
+         "matched_tokens": [
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "Projecte <mark>Hail</mark> <mark>Mary</mark>"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Проєкт «Аве Марія»"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Ave Maria"
+        },
+        {
+         "matched_tokens": [
+          "Project",
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "<mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark> MP3-CD"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Projet Dernière chance"
+        },
+        {
+         "matched_tokens": [
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "Sứ mệnh <mark>Hail</mark> <mark>Mary</mark>"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "פרויקט הייל מרי"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Αποστολή Χαίρε Μαρία"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "極限返航"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Projekt Spasitelj"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "プロジェクト・ヘイル・メアリー　上"
+        },
+        {
+         "matched_tokens": [
+          "Project",
+          "Hail",
+          "Mary"
+         ],
+         "snippet": "<mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark>: A Novel"
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Проект \"Аве Мария\""
+        },
+        {
+         "matched_tokens": [],
+         "snippet": "Kurtuluş Projesi"
+        }
+       ],
+       "author_names": [
+        {
+         "matched_tokens": [
+          "Andy",
+          "Weir"
+         ],
+         "snippet": "<mark>Andy</mark> <mark>Weir</mark>"
+        }
+       ],
+       "title": {
+        "matched_tokens": [
+         "Project",
+         "Hail",
+         "Mary"
+        ],
+        "snippet": "<mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark>"
+       }
+      },
+      "highlights": [
+       {
+        "field": "title",
+        "matched_tokens": [
+         "Project",
+         "Hail",
+         "Mary"
+        ],
+        "snippet": "<mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark>"
+       },
+       {
+        "field": "alternative_titles",
+        "indices": [
+         0,
+         20,
+         28,
+         32,
+         40
+        ],
+        "matched_tokens": [
+         [
+          "Project",
+          "Hail",
+          "Mary"
+         ],
+         [
+          "Project",
+          "Hail",
+          "Mary",
+          "Hail",
+          "Mary"
+         ],
+         [
+          "Project",
+          "Hail",
+          "Mary"
+         ],
+         [
+          "Project",
+          "Hail",
+          "Mary"
+         ],
+         [
+          "Project",
+          "Hail",
+          "Mary"
+         ]
+        ],
+        "snippets": [
+         "<mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark>",
+         "<mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark> - Proyek <mark>Hail</mark> <mark>Mary</mark>",
+         "<mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark> (Deluxe Edition): A Novel",
+         "<mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark> MP3-CD",
+         "<mark>Project</mark> <mark>Hail</mark> <mark>Mary</mark>: A Novel"
+        ]
+       },
+       {
+        "field": "author_names",
+        "indices": [
+         0
+        ],
+        "matched_tokens": [
+         [
+          "Andy",
+          "Weir"
+         ]
+        ],
+        "snippets": [
+         "<mark>Andy</mark> <mark>Weir</mark>"
+        ]
+       }
+      ],
+      "text_match": 2889094324124385323,
+      "text_match_info": {
+       "best_field_score": "3315704398080",
+       "best_field_weight": 5,
+       "fields_matched": 3,
+       "num_tokens_dropped": 0,
+       "score": "2889094324124385323",
+       "tokens_matched": 5,
+       "typo_prefix_score": 0
+      }
+     }
+    ],
+    "out_of": 2723970,
+    "page": 1,
+    "request_params": {
+     "collection_name": "Book_production_1760914612",
+     "first_q": "Project Hail Mary Andy Weir",
+     "per_page": 10,
+     "q": "Project Hail Mary Andy Weir"
+    },
+    "search_cutoff": false,
+    "search_time_ms": 7
+   }
+  }
+ }
+}

@@ -1,0 +1,109 @@
+goodreads:
+  # Goodreads' unofficial API. Its address and the public key its own pages send are collected with the browser
+  # when needed, and again if refused (see sitekeys.py). To set them by hand instead, give both:
+  # url:
+  # api_key:
+  page_size: 20
+  # browser the requests imitate (curl_cffi)
+  impersonate: chrome
+  # null = everything the site has
+  max_similar: null
+  # pause between requests to this site
+  delay_seconds: 1
+
+audible:
+  # .com, .co.uk, .ca, .com.au, .de, .fr ...
+  domain: .com
+  # How many catalogue matches to show when searching
+  search_results: 10
+  impersonate: chrome
+  # 50 is the documented maximum
+  max_similar: 50
+  delay_seconds: 1
+
+hardcover:
+  url: https://api.hardcover.app/v1/graphql
+  # name of the variable in .env that holds your personal API token
+  token_variable: HARDCOVER_API_KEY
+  # How many catalogue matches to show when searching
+  search_results: 10
+  # no browser impersonation: an official API used with a personal token
+  impersonate: null
+  user_agent: book-recs personal script
+  # null = everything the site has
+  max_similar: null
+  delay_seconds: 1
+
+readow:
+  url: https://data.readow.ai/api
+  site: https://readow.ai
+  impersonate: chrome
+  # null = everything the site has
+  max_similar: null
+  delay_seconds: 1
+
+librarything:
+  url: https://www.librarything.com
+  # plain requests get a Cloudflare 403, so pages load in a real browser (Camoufox, see browser.py).
+  # Pages are kept in cache/pages/ and used for cache_days (below).
+  fetch: browser
+  # false shows the browser window
+  headless: true
+  # also include recommendations that members picked by hand, after the automatic ones
+  member_recommendations: true
+  # Cleanup: LibraryThing lists films, games and records among books. An entry whose title matches any of these
+  # patterns (regular expressions, case ignored) is left out, and each one is printed as it is dropped.
+  # '[author/director unknown]' is not listed on purpose: it has been seen on a real book title.
+  drop_titles:
+    - '\[\d{4} film\]'
+    - '\[\d{4} TV movie\]'
+    - '\[video game\]'
+    - '\[Vinyl LP\]'
+    - '\[Original Motion Picture Score\]'
+  max_similar: null
+  delay_seconds: 1
+
+whatshouldireadnext:
+  url: https://www.whatshouldireadnext.com
+  # The search address and the site's public, search-only key are collected with the browser when needed, and
+  # again if refused (see sitekeys.py). To set them by hand instead, give both:
+  # typesense_url:
+  # typesense_key:
+  search_results: 10
+  # search is a plain request; book pages are behind Cloudflare, so they load in a browser (see browser.py)
+  fetch: browser
+  headless: true
+  impersonate: null
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  max_similar: null
+  delay_seconds: 1
+
+tastedive:
+  url: https://tastedive.com/api/similar
+  # name of the variable in .env that holds your API key (https://tastedive.com/account/api_access)
+  token_variable: TASTEDIVE_API_KEY
+  # How many similar books to ask for. null = send no limit, which gets the API's default.
+  # Asking for 100 was refused on 2026-12-03: "Limit must be a valid number greater than 0 and below 20".
+  # 300 requests an hour are allowed.
+  similar_results: null
+  impersonate: chrome
+  max_similar: null
+  delay_seconds: 1
+
+# Languages are turned into standard codes (en, es, ...). Add here any value that isn't recognised, with the code
+# it means, or null for "no language".
+language_aliases:
+  unk: null
+
+# Subtitles that only advertise ('...: PEN/Malamud Award-Winning Short Stories'). A subtitle matching one of these
+# patterns (regular expressions, case ignored) is ignored when deciding whether two titles are the same book.
+marketing_subtitles:
+  - 'award[- ]winn(ing|er)'
+  - '\bbest[- ]?sell(er|ing)\b'
+  - '\bbook club (pick|selection)\b'
+  - '\b(long|short)listed\b'
+  - '^a novel$'
+
+timeout_seconds: 60
+# a saved reply or browser page is used for this many days, then the site is asked again (--fresh asks now)
+cache_days: 30

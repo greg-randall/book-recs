@@ -1,0 +1,68 @@
+{
+ "data": {
+  "getSearchSuggestions": {
+   "edges": [
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.7WmufEffpivF1XTp",
+      "legacyId": 54493401,
+      "title": "Project Hail Mary",
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Andy Weir"
+       }
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.APceX0ojX4Ouriyw",
+      "legacyId": 119255205,
+      "title": "Project Hail Mary / Artemis/ The Martian",
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Andy Weir"
+       }
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3._X8TuhbykszPDA-J",
+      "legacyId": 240732259,
+      "title": "Project Hail Mary",
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Andy Weir"
+       }
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.SwccrdnEfD4RCMMR",
+      "legacyId": 58007522,
+      "title": "SUMMARY AND ANALYSIS OF PROJECT HAIL MARY BY ANDY WEIR",
+      "primaryContributorEdge": {
+       "node": {
+        "name": "Good Reads Publishing"
+       }
+      }
+     }
+    },
+    {
+     "node": {
+      "id": "kca://book/amzn1.gr.book.v3.IynWyFhkS8Gg1NGC",
+      "legacyId": 58057170,
+      "title": "Summary & Analysis of Andy Weir Book: Project Hail Mary",
+      "primaryContributorEdge": {
+       "node": {
+        "name": "PressPrint"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

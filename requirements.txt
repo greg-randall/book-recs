@@ -1,0 +1,11 @@
+curl_cffi>=0.14
+requests
+PyYAML
+python-dotenv
+pytest
+camoufox
+beautifulsoup4
+langcodes
+language_data
+nameparser
+rich
