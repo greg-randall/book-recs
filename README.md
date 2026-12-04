@@ -10,7 +10,7 @@ The seven are Goodreads, Audible, Hardcover, LibraryThing, readow, TasteDive and
 
 ## Why
 
-In one test, for *Changing Planes* by Ursula K. Le Guin, the sites suggested 219 different books between them, and only 2 appeared on three or more lists.
+In one test, for *Changing Planes* by Ursula K. Le Guin, five of the seven sites had lists to combine — 219 different books between them, and only 2 appeared on three or more of those lists.
 
 ## Quick start
 
