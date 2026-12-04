@@ -301,8 +301,9 @@ def readable(combined: dict) -> str:
     """The combined list as Markdown: a table of every book, then what each site said about it."""
     book = combined["book"]
     lines = [f"# Books like {book['title']} by {', '.join(book['authors'])}", "",
-             "Ordered by list position only. \"Standing\" is how the book's ratings compare with others on the same "
-             "sites, and does not affect the order. Descriptions and covers are in the JSON.", "",
+             "Ordered by number of sites, then average list position. \"Standing\" is how the book's ratings "
+             "compare with others on the same sites, and does not affect the order. Descriptions and covers are in "
+             "the JSON.", "",
              "| Site | Listed | Note |", "|---|---|---|"]
     for name, info in combined["sources"].items():
         note = "; ".join(filter(None, [info["note"], info["error"]]))
