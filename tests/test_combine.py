@@ -43,14 +43,23 @@ def test_two_low_places_beat_one_top_place(tmp_path):
     result = run(data, tmp_path)
     assert titles(result)[0] == "Shared"
     first = result["books"][0]
-    assert first["site_count"] == 2 and first["score"] == pytest.approx(2 / 110, abs=1e-6)
+    assert first["site_count"] == 2 and first["average_position"] == 50
     assert {s: e["position"] for s, e in first["sites"].items()} == {"a": 50, "b": 50}
+
+
+def test_more_sites_beat_a_better_place_and_then_average_place_decides(tmp_path):
+    one = [book(f"A{i}") for i in range(99)]
+    two = [book(f"B{i}") for i in range(99)]
+    data = saved({"a": [book("Top"), *one[:98], book("Deep")], "b": [*two, book("Deep")]})
+    assert titles(run(data, tmp_path))[0] == "Deep"  # 100th on two sites beats first on one
+    data = saved({"a": [book("Later"), book("Sooner")], "b": [book("Sooner"), book("x"), book("y"), book("Later")]})
+    assert titles(run(data, tmp_path))[:2] == ["Sooner", "Later"]
 
 
 def test_editions_in_one_site_count_once_and_are_kept(tmp_path):
     result = run(saved({"a": [book("Dune"), book("Dune (Deluxe)")]}), tmp_path)
     [only] = result["books"]
-    assert only["score"] == pytest.approx(1 / 61, abs=1e-6)
+    assert only["average_position"] == 1
     assert [o["title"] for o in only["sites"]["a"]["other_entries"]] == ["Dune (Deluxe)"]
 
 

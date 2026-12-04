@@ -68,10 +68,10 @@ It is developed and tested on Python 3.10.
     #   Book                   Author          Sites   Rating standing
    ────────────────────────────────────────────────────────────────────
     1   The Martian            Andy Weir           4               99%
-    2   Dungeon Crawler Carl   Matt Dinniman       4               95%
-    3   Dark Matter            Blake Crouch        4               75%
-    4   Artemis                Andy Weir           4                6%
-    5   Recursion              Blake Crouch        4               82%
+    2   Dark Matter            Blake Crouch        4               75%
+    3   Dungeon Crawler Carl   Matt Dinniman       4               95%
+    4   Recursion              Blake Crouch        4               82%
+    5   Artemis                Andy Weir           4                6%
    Showing 5 of 263 books.
    ```
 
@@ -92,7 +92,7 @@ It is developed and tested on Python 3.10.
 
 `combine.py` reads a saved result and asks nothing of the sites.
 
-- **Order.** Each site that lists a book gives it `1 / (60 + position)` points, and the points are added (reciprocal rank fusion). Ratings, genres and so on don't change the order.
+- **Order.** Books suggested by more sites come first. Among books suggested by the same number of sites, the one listed higher on average comes first. Ratings, genres and so on don't change the order.
 - **The book you asked about** is left out, in the editions that can be recognised, and each one removed is listed.
 - **A TasteDive list** that shares no title with another site is left out, and that is reported.
 - **Nothing else is dropped.** Box sets, study guides, other books by the same author and other languages all stay.

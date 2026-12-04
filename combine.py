@@ -1,7 +1,8 @@
 """Combine the similar-book lists in a saved resolve.py result into one ranked list.
 
-Books are ordered by list position only (reciprocal rank fusion). Ratings are shown, as a standing within each
-site, but do not change the order. Nothing is asked of any site.
+Books suggested by more sites come first; among books with the same number of sites, the one listed higher on
+average comes first. Ratings are shown, as a standing within each site, but do not change the order. Nothing is
+asked of any site.
 """
 
 import argparse
@@ -18,7 +19,6 @@ from book import Book, full_title, main_title, normalise, same_title, shared_aut
 HERE = Path(__file__).resolve().parent
 POOL_PATH = HERE / "cache" / "ratings.json"
 RESULTS_DIR = HERE / "results"
-RANK_CONSTANT = 60  # the usual constant of reciprocal rank fusion
 RATED_SITES = ("goodreads", "audible", "hardcover")
 
 
@@ -239,8 +239,8 @@ def _combined_book(members: list[tuple[str, Book]], scales: dict) -> dict:
     return {
         "title": shown.title,
         "authors": authors,
-        "score": round(sum(1 / (RANK_CONSTANT + s["position"]) for s in sites.values()), 6),
         "site_count": len(sites),
+        "average_position": mean(s["position"] for s in sites.values()),
         "rating_standing": round(mean(standings)) if standings else None,
         "sites": sites,
     }
@@ -255,7 +255,7 @@ def combine(data: dict, pool_path: Path = POOL_PATH) -> dict:
     entries, sources, removed = collect(data)
     groups, notes = group_entries(entries)
     books = [_combined_book([entries[i] for i in group], scales) for group in groups]
-    books.sort(key=lambda b: (-b["score"], -b["site_count"], normalise(b["title"])))
+    books.sort(key=lambda b: (-b["site_count"], b["average_position"], normalise(b["title"])))
     return {
         "book": data["book"],
         "status": data["status"],
