@@ -270,13 +270,13 @@ Helpers in `sources/common.py`:
 
 ## Title and author matching (`book.py`)
 
-**Normalising.** Case is folded; accents are removed from Latin and Greek letters only (in other scripts the marks can change the word); anything in round or square brackets goes, as does punctuation. All scripts are kept.
+**Normalising.** Case is folded; accents are removed from Latin and Greek letters only (in other scripts the marks can change the word); Latin letters such as `ł`, `ø`, `đ` and `æ` are compared as `l`, `o`, `d` and `ae` (using `anyascii`); anything in round or square brackets goes, as does punctuation. All scripts are kept.
 
 **Two kinds of noise** are removed from a title before comparing: a trailing series number (`Title, Book 1`), and a subtitle that matches `marketing_subtitles` (`...: A Novel`).
 
 **Title tiers.** 1: the same. 2: the same once the subtitle after a colon is left off one of them. 3: no match. A title with two or more colons never matches its short form (`I Am Number Four: The Lost Files: Zero Hour` is not `I Am Number Four`).
 
-**Same author** means the same name, or (using `nameparser`) the same first and last name in either order with middle names that don't contradict each other: `Mary Shelley` is `Mary Wollstonecraft Shelley`, and `Cixin Liu` is `Liu Cixin`, but `Robert Anton Wilson` is not `Robert Charles Wilson`. Names that don't split into a first and last name must be the same.
+**Same author** means the same name, or (using `nameparser`) the same first and last name in either order with middle names that don't contradict each other: `Mary Shelley` is `Mary Wollstonecraft Shelley`, and `Cixin Liu` is `Liu Cixin`, but `Robert Anton Wilson` is not `Robert Charles Wilson`. Names that don't split into a first and last name must be the same. A `?` before a letter in a name stands for one lost letter and matches any character (`Stanis?aw Lem`); titles don't get this.
 
 **Same book** means a shared author, and either the same title (a site's listed alternative titles count) or a tier 2 match.
 

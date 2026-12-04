@@ -39,8 +39,9 @@ Still to deal with:
 
 Checked on 2026-12-03:
 
-- Live on 2026-12-03: *Solaris* by "Stanislaw Lem" reached only 3 of 7 sites, likely because the others write `Stanisław` (readow sent `Stanis?aw`).
-- Matching treats `ø`, `ł` and `đ` as different from `o`, `l` and `d`, and a zero-width non-joiner as a space.
+- readow's own data has `?` where it lost a letter (`Stanis?aw Lem`). Author names allow for it; titles (`Las c?rceles de Piranesi`) don't.
+- A name written `Saint-Exupéry, Antoine de` doesn't match `Antoine de Saint-Exupéry`.
+- Matching treats a zero-width non-joiner as a space.
 - A free-standing accent used as an apostrophe (`O´Brien`) doesn't match `O'Brien`. Fix: drop a mark whose base is a space.
 - A Goodreads or Audible entry whose title is only spaces becomes a book with an empty title instead of being reported.
 - Audible summaries lose text inside `CDATA` sections (the whole summary stays in `raw`).

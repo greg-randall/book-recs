@@ -147,3 +147,26 @@ def test_same_author(a, b, same):
     ("Kalpa Imperial (Saga: One): The Greatest Empire", True), ("Kalpa Imperial: The Greatest Empire: A Novel", True)])
 def test_a_title_with_two_subtitles_does_not_match_its_short_form(longer, joins):
     assert title_tier("Kalpa Imperial", longer) == title_tier(longer, "Kalpa Imperial") == (2 if joins else 3)
+
+
+@pytest.mark.parametrize("a, b", [("Stanisław Lem", "Stanislaw Lem"), ("Søren Kierkegaard", "Soren Kierkegaard"),
+                                  ("Đặng Thùy Trâm", "Dang Thuy Tram"), ("Stanis?aw Lem", "Stanisław Lem"),
+                                  ("Karel ?apek", "Karel Čapek"), ("Y?ko Ogawa", "Ogawa Yōko"),
+                                  ("Antoine de Saint-Exup?ry", "Antoine de Saint-Exupéry")])
+def test_letters_with_strokes_and_lost_letters(a, b):
+    assert same_author(a, b) and same_author(b, a)
+
+
+@pytest.mark.parametrize("a, b", [("Stanis?aw Lem", "Stanisaw Lem"), ("Y?ko Ogawa", "Yoshiko Ogawa"),
+                                  ("Why? Not", "Whya Not")])
+def test_a_lost_letter_is_exactly_one_letter(a, b):
+    assert not same_author(a, b)
+
+
+def test_an_asked_name_finds_a_garbled_one():
+    book = Book(rank=1, id="1", title="T", authors=["Karel ?apek"])
+    assert author_matches("Capek", book) and author_matches("Karel Čapek", book) and not author_matches("Cap", book)
+
+
+def test_other_scripts_are_not_rewritten():
+    assert normalise("Станислав Лем") == "станислав лем" and normalise("Æsop — Straße") == "aesop strasse"

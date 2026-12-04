@@ -7,10 +7,15 @@ from functools import lru_cache
 from pathlib import Path
 
 import yaml
+from anyascii import anyascii
 from nameparser import HumanName
 
 SERIES_NUMBER = re.compile(r",\s*book\s+\d+(\.\d+)?\s*(?=:|$)", re.IGNORECASE)  # "Title, Book 1"
 BRACKETED = re.compile(r"\([^)]*\)|\[[^\]]*\]")
+# A site can send '?' where it lost a letter of a name ('Stanis?aw Lem', 'Karel ?apek'). In names, such a '?' is
+# kept as LOST, a character no name uses, and matches any one character.
+GARBLED = re.compile(r"\?(?=[^\W\d_])")
+LOST = "\ua66e"
 
 
 @dataclass
@@ -92,18 +97,34 @@ def _drop_accents(text: str) -> str:
     return "".join(kept)
 
 
+def _plain_latin(text: str) -> str:
+    """Latin letters that are not an accented a to z (ł, ø, đ, æ) written with a to z. Other scripts are left."""
+    return "".join(c if c.isascii() or not unicodedata.name(c, "").startswith("LATIN") else anyascii(c).lower()
+                   for c in text)
+
+
 def normalise(text: str) -> str:
-    """Lower case, no Latin or Greek accents, no bracketed notes, no punctuation. All scripts are kept."""
+    """Lower case, Latin letters without accents or strokes, no Greek accents, no bracketed notes, no punctuation.
+    All scripts are kept."""
     decomposed = unicodedata.normalize("NFKD", text or "").casefold()
-    plain = BRACKETED.sub(" ", _drop_accents(unicodedata.normalize("NFKD", decomposed)))
+    plain = BRACKETED.sub(" ", _plain_latin(_drop_accents(unicodedata.normalize("NFKD", decomposed))))
     # The marks that are left (such as Indic vowel signs) are part of the word.
     words = "".join(c if c.isalnum() or unicodedata.category(c).startswith("M") else " " for c in plain).split()
     # Recompose what NFKD split: kept marks, and Korean syllables.
     return unicodedata.normalize("NFC", " ".join(w for w in words if any(c.isalnum() for c in w)))
 
 
+def _name_words(name: str) -> list[str]:
+    return normalise(GARBLED.sub(LOST, name or "")).split()
+
+
 def _name_key(name: str) -> str:
-    return normalise(name).replace(" ", "")
+    return "".join(_name_words(name))
+
+
+def _agree(a: str, b: str) -> bool:
+    """The same text, where a lost letter on either side stands for any one character."""
+    return a == b or (len(a) == len(b) and all(x == y or LOST in (x, y) for x, y in zip(a, b)))
 
 
 def _author_keys(book: Book) -> set[str]:
@@ -140,11 +161,11 @@ def main_title(title: str | None) -> str:
 
 
 @lru_cache(maxsize=None)
-def _name_parts(name: str) -> tuple[frozenset, tuple[str, ...]] | None:
-    """The first and last name, in either order, and the middle names. None if the name doesn't split into both."""
+def _name_parts(name: str) -> tuple[str, str, tuple[str, ...]] | None:
+    """The first name, last name and middle names. None if the name doesn't split into first and last."""
     parsed = HumanName(name)
     first, last = _name_key(parsed.first), _name_key(parsed.last)
-    return (frozenset((first, last)), tuple(normalise(parsed.middle).split())) if first and last else None
+    return (first, last, tuple(_name_words(parsed.middle))) if first and last else None
 
 
 def _middles_agree(a: tuple[str, ...], b: tuple[str, ...]) -> bool:
@@ -160,10 +181,15 @@ def same_author(a: str, b: str) -> bool:
     key = _name_key(a)
     if not key or not _name_key(b):
         return False
-    if key == _name_key(b):
+    if _agree(key, _name_key(b)):
         return True
     parts_a, parts_b = _name_parts(a), _name_parts(b)
-    return bool(parts_a and parts_b) and parts_a[0] == parts_b[0] and _middles_agree(parts_a[1], parts_b[1])
+    if not (parts_a and parts_b):
+        return False
+    (first, last, middle), (other_first, other_last, other_middle) = parts_a, parts_b
+    either_order = ((_agree(first, other_first) and _agree(last, other_last))
+                    or (_agree(first, other_last) and _agree(last, other_first)))
+    return either_order and _middles_agree(middle, other_middle)
 
 
 def shared_author(a: Book, b: Book) -> bool:
@@ -172,10 +198,12 @@ def shared_author(a: Book, b: Book) -> bool:
 
 def author_matches(asked: str, book: Book) -> bool:
     """True if `asked` names one of the authors, in full or by whole words such as a surname."""
-    words = set(normalise(asked).split())
+    words = _name_words(asked)
     if not words:
         return False
-    return _name_key(asked) in _author_keys(book) or any(words <= set(normalise(a).split()) for a in book.authors)
+    if any(_agree(_name_key(asked), key) for key in _author_keys(book)):
+        return True
+    return any(all(any(_agree(w, other) for other in _name_words(a)) for w in words) for a in book.authors if a)
 
 
 def _colons(title: str | None) -> int:
