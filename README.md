@@ -90,7 +90,7 @@ If you want the whole list on screen, add `--all`.
 
 ## How the lists are combined
 
-- Books suggested by more sites come first. Among books suggested by the same number of sites, the one listed higher on average comes first. Ratings, genres and so on don't change the order.
+- Books suggested by more sites come first. Among books suggested by the same number of sites, the one listed higher on average comes first. We take each site's order as its ranking, best first. Ratings, genres and so on are shown but don't change the order.
 - The book you asked about is left out, in the editions that can be recognized, and each one removed is listed.
 - A TasteDive list that shares no title with another site is left out, and that is reported.
 - Nothing else is dropped. Box sets, study guides, other books by the same author and other languages all stay.
