@@ -85,12 +85,10 @@ If you want the whole list on screen, add `--all`.
 
 1. Every site is asked to find the title.
 2. Each site catalogs books its own way, so the program compares their best matches by title and author. If more than half agree, that's the book (sites that fail or find nothing don't count). Otherwise it stops and shows you the choices.
-3. Each site that has the book is asked for its similar books.
+3. Each site that has the book is asked for similar books.
 4. The results come back as JSON, with each site's list kept separate. `combine.py` then merges them.
 
 ## How the lists are combined
-
-`combine.py` works from a saved result, so it doesn't bother the sites at all.
 
 - Books suggested by more sites come first. Among books suggested by the same number of sites, the one listed higher on average comes first. Ratings, genres and so on don't change the order.
 - The book you asked about is left out, in the editions that can be recognized, and each one removed is listed.
