@@ -10,30 +10,48 @@ The seven are Goodreads, Audible, Hardcover, LibraryThing, readow, TasteDive and
 
 ## Why
 
-Each site only knows what its own users do, and their lists differ a lot. In one test, for *Changing Planes* by Ursula K. Le Guin, the sites suggested 239 different titles between them (counted before later matching fixes) and very few appeared on three or more lists. Looking in one place misses most of what is out there.
-
-## What it does not do yet
-
-Nothing is personal yet: it doesn't know what you have read or how you rated it, so books you have read are still listed. The merging also makes mistakes: the same book can appear twice when sites spell it differently, and now and then two books are merged into one.
+Each site only knows what its own users do, and their lists differ a lot. In one test, for *Changing Planes* by Ursula K. Le Guin, the sites suggested 219 different books between them, and only 2 appeared on three or more lists. Looking in one place misses most of what is out there.
 
 ## Quick start
 
 It is developed and tested on Python 3.10.
 
-1. Install the libraries, and the browser used for two of the sites:
+1. Get the code, then install the libraries and the browser used for two of the sites:
 
    ```
+   git clone https://github.com/greg-randall/book-recs.git
+   cd book-recs
    python3 -m pip install -r requirements.txt
    python3 -m camoufox fetch
    ```
 
-2. Two sites want a free personal key. Copy the example file, then open `.env` and paste your keys after the `=` signs:
+2. Get two free personal keys, one for Hardcover and one for TasteDive. First make your own key file:
 
    ```
    cp -n .env.example .env
    ```
 
-   The file says where to get each key. Without one, that site is listed under the results as contributing nothing, and the others still work.
+   **Hardcover**
+
+   1. Sign in or sign up at [hardcover.app](https://hardcover.app).
+   2. Go to [your account's Hardcover API page](https://hardcover.app/account/api) (account settings, then Hardcover API) and click **New API Key**.
+   3. Give it a name, pick an expiry, and tick the read permissions only. It needs no write permissions.
+   4. Copy the key into `.env` after `HARDCOVER_API_KEY=`.
+
+   **TasteDive**
+
+   1. Make an account at [tastedive.com](https://tastedive.com/account/signup).
+   2. Go to [the API access page](https://tastedive.com/account/api_access) and request a key.
+   3. Copy it into `.env` after `TASTEDIVE_API_KEY=`.
+
+   `.env` then has two lines like this, with your own keys:
+
+   ```
+   HARDCOVER_API_KEY=paste-your-hardcover-key-here
+   TASTEDIVE_API_KEY=paste-your-tastedive-key-here
+   ```
+
+   Keep that file to yourself; git ignores it. You can skip either key: that site is then listed under the results as contributing nothing, and the others still work. If Hardcover stops working later, check whether the key has expired.
 
 3. Ask about a book:
 
@@ -59,7 +77,7 @@ It is developed and tested on Python 3.10.
 
    **Sites** is how many of the seven suggested the book. **Rating standing** compares its ratings with other books': 99% means rated higher than 99% of those seen so far.
 
-Giving the author (`-a`) is optional but worth it for common titles. `--all` shows the whole list on screen.
+**Always give the author with `-a`.** Many books share a title, and the sites also list study guides, adaptations and other books under similar names, so a title alone can find the wrong book or none at all. `--all` shows the whole list on screen.
 
 To try random books from NPR's 2011 reader poll of the top 100 science fiction and fantasy books:
 
@@ -86,6 +104,13 @@ python3 recommend.py --random 10
 - **Nothing else is dropped.** Box sets, study guides, other books by the same author and other languages all stay.
 - **Details** (ratings, readers, series, year, genres and so on) are shown for each site separately, never blended.
 - **Rating standing** is the one blended number: how a book's ratings compare with other books on the same site, averaged over Goodreads, Hardcover and Audible (Audible's story rating, so narration doesn't count). 90% means rated higher than 90% of the books seen on those sites. It is blank when none of the three rates the book.
+
+### Where the merging goes wrong
+
+The sites share no ID number for a book, so entries are matched by comparing titles and author names as text. That fails in two ways:
+
+- **One book appears twice.** One site writes `Dune: House Atreides`, putting the series name first, and another writes just `House Atreides`. They stay two entries, each credited with only some of the sites, so both rank lower than the book should.
+- **Two books become one.** Sites often leave off a subtitle, so `Title` and `Title: Subtitle` by the same author are treated as one book when only one longer title fits and no site lists both. If the longer one is really a different book, such as a follow-up, it is folded into the original and its sites are counted for the wrong book.
 
 ## The `recommend.py` command
 
@@ -123,7 +148,7 @@ Use the two halves to feed another program, or to combine a saved result again w
 The lookup stops, shows each site's candidates, and prints what to add to your command to choose one:
 
 ```
-python3 recommend.py "Gone" --pick goodreads=<id>
+python3 recommend.py "Gone" -a "Michael Grant" --pick goodreads=<id>
 ```
 
 `--pick` may be given once per site, and works the same on `resolve.py`.
