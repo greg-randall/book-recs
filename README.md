@@ -211,19 +211,17 @@ Each book has `rank`, `id`, `title`, `authors`, and then `url`, `language`, `rat
 
 Which details each site fills in for similar books (● nearly always, ◐ sometimes):
 
-| | Goodreads | Audible | Hardcover | LibraryThing | readow | TasteDive | wsirn |
-|---|---|---|---|---|---|---|---|
-| authors, url | ● | ● | ● | ● | authors only | | ● |
-| rating, ratings_count | ● | ● | ● | | | | |
-| readers_count | | | ● | | | | |
-| language | ● | ● | | | ● | | |
-| series | | ◐ | ◐ | | | | |
-| description | | ● | ● | | | ◐ | ● |
-| genres | | ● | ● | | | | |
-| year | | | ● | | | | |
-| cover_url | | ● | ● | | ● | | ● |
-| isbns | | | | | ● | | |
-| narrators, asin | | ● | | | | | |
+| Site | Authors | Link | Rating and count | Language | Series | Description | Genres | Cover |
+|---|---|---|---|---|---|---|---|---|
+| Goodreads | ● | ● | ● | ● | | | | |
+| Audible | ● | ● | ● | ● | ◐ | ● | ● | ● |
+| Hardcover | ● | ● | ● | | ◐ | ● | ● | ● |
+| LibraryThing | ● | ● | | | | | | |
+| readow | ● | | | ● | | | | ● |
+| TasteDive | | | | | | ◐ | | |
+| whatshouldireadnext | ● | ● | | | | ● | | ● |
+
+Some details come from only one site: `readers_count` and `year` from Hardcover, `narrators` and `asin` from Audible, and `isbns` from readow.
 
 Search candidates differ somewhat: for example LibraryThing's carry readers and star ratings, which its recommendation lists don't.
 
