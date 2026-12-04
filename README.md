@@ -75,7 +75,7 @@ I've built and tested it on Python 3.10.
 
    The Sites column is how many of the seven suggested the book. Rating standing compares its ratings with other books' — i.e. 99% means it's rated higher than 99% of the books seen so far.
 
-**Always give the author with `-a`.** Lots of books share a title, and the sites also list study guides, adaptations and other books under similar names — so a title alone can find the wrong book, or none at all.
+You don't have to give an author, but add one with `-a` if you can — lots of books share a title, and the sites also list study guides, adaptations and other books under similar names, so a title alone can find the wrong book, or none at all.
 
 If you want the whole list on screen, add `--all`.
 
@@ -84,9 +84,9 @@ If you want the whole list on screen, add `--all`.
 ## How a lookup works
 
 1. Every site is asked to find the title.
-2. The sites share no ID number for a book, and a search for one title can return sequels, study guides or another book with the same name. So from each site's search results the program picks the entry that best fits what you typed, then compares those picks by title and author. If more than half of the sites that picked something landed on the same book, that's the book, and the other sites get checked for it too. If nothing gets more than half, the lookup stops and shows you the choices.
-3. Each site that has the agreed book is asked for its similar books. All sites are searched at the same time, and then fetched at the same time — though each site only gets one request at a time.
-4. The results come back as JSON, with each site's list kept separate and in that site's own order. `combine.py` then merges them.
+2. Each site catalogs books its own way, so the program compares their best matches by title and author. If more than half agree, that's the book (sites that fail or find nothing don't count). Otherwise it stops and shows you the choices.
+3. Each site that has the book is asked for its similar books.
+4. The results come back as JSON, with each site's list kept separate. `combine.py` then merges them.
 
 ## How the lists are combined
 
@@ -357,7 +357,7 @@ Helpers in `sources/common.py`:
 
 ## Requests, errors and secrets
 
-- Requests to a site are at least `delay_seconds` apart.
+- All sites are searched at the same time, and then fetched at the same time. Requests to any one site go one at a time, at least `delay_seconds` apart.
 - Goodreads, Audible, readow and TasteDive imitate Chrome through `curl_cffi`. Hardcover and whatshouldireadnext search send their own user agent.
 - The one retry is for a collected key that stops working (see Collected keys). A bot check that doesn't clear is an error.
 - Header values are replaced in every error message; keys sent in a web address (TasteDive) and echoed tokens (Hardcover) are removed too.
