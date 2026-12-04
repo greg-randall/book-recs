@@ -4,9 +4,7 @@
 
 ## What it does
 
-Give it a book you liked and it asks seven book websites "what else would someone who liked this enjoy?" — then turns their answers into one ranked list.
-
-The seven are Goodreads, Audible, Hardcover, LibraryThing, readow, TasteDive and whatshouldireadnext.
+Give it a book you liked and it asks [Goodreads](https://www.goodreads.com), [Audible](https://www.audible.com), [Hardcover](https://hardcover.app), [LibraryThing](https://www.librarything.com), [readow](https://readow.ai), [TasteDive](https://tastedive.com) and [whatshouldireadnext](https://www.whatshouldireadnext.com) "what else would someone who liked this enjoy?" — then turns their answers into one ranked list.
 
 ## Why
 
