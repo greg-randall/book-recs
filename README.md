@@ -79,14 +79,14 @@ It is developed and tested on Python 3.10.
 
 **Always give the author with `-a`.** Many books share a title, and the sites also list study guides, adaptations and other books under similar names, so a title alone can find the wrong book or none at all. `--all` shows the whole list on screen.
 
-# Part 2: For the interested
+# Part 2: How it works
 
 ## How a lookup works
 
 1. **Search.** Every site is asked to find the title.
-2. **Agree.** Websites don't share a book numbering system, so the answers are compared by title and author. Each site "votes" for its best candidate, and a book needs more than half of the votes.
+2. **Make sure it's the same book.** The sites share no ID number, and a search for one title can return sequels, study guides or another book with the same name. So from each site's search results the program picks the entry that best fits what you typed, then compares those picks by title and author. If more than half of the sites that picked something landed on the same book, that is the one used, and the other sites are then checked for it too. If no book gets more than half, the lookup stops and shows you the choices.
 3. **Fetch.** Each site that has the agreed book is asked for its similar books. All sites are searched at the same time, and then fetched at the same time; each one still gets one request at a time.
-4. **Report.** Everything comes back as one JSON document, with each site's list kept separate and in that site's own order. `combine.py` then merges them.
+4. **Report.** Everything comes back as JSON, with each site's list kept separate and in that site's own order. `combine.py` then merges them.
 
 ## How the lists are combined
 
