@@ -10,7 +10,7 @@ The seven are Goodreads, Audible, Hardcover, LibraryThing, readow, TasteDive and
 
 ## Why
 
-Each site only knows what its own users do, and their lists differ a lot. In one test, for *Changing Planes* by Ursula K. Le Guin, the sites suggested 219 different books between them, and only 2 appeared on three or more lists. Looking in one place misses most of what is out there.
+In one test, for *Changing Planes* by Ursula K. Le Guin, the sites suggested 219 different books between them, and only 2 appeared on three or more lists.
 
 ## Quick start
 
@@ -75,7 +75,7 @@ It is developed and tested on Python 3.10.
    Showing 5 of 263 books.
    ```
 
-   **Sites** is how many of the seven suggested the book. **Rating standing** compares its ratings with other books': 99% means rated higher than 99% of those seen so far.
+   The Sites column is how many of the seven suggested the book. Rating standing compares its ratings with other books': 99% means rated higher than 99% of those seen so far.
 
 **Always give the author with `-a`.** Many books share a title, and the sites also list study guides, adaptations and other books under similar names, so a title alone can find the wrong book or none at all. `--all` shows the whole list on screen.
 
@@ -83,25 +83,25 @@ It is developed and tested on Python 3.10.
 
 ## How a lookup works
 
-1. **Search.** Every site is asked to find the title.
-2. **Make sure it's the same book.** The sites share no ID number, and a search for one title can return sequels, study guides or another book with the same name. So from each site's search results the program picks the entry that best fits what you typed, then compares those picks by title and author. If more than half of the sites that picked something landed on the same book, that is the one used, and the other sites are then checked for it too. If no book gets more than half, the lookup stops and shows you the choices.
-3. **Fetch.** Each site that has the agreed book is asked for its similar books. All sites are searched at the same time, and then fetched at the same time; each one still gets one request at a time.
-4. **Report.** Everything comes back as JSON, with each site's list kept separate and in that site's own order. `combine.py` then merges them.
+1. Every site is asked to find the title.
+2. The sites share no ID number for a book, and a search for one title can return sequels, study guides or another book with the same name. So from each site's search results the program picks the entry that best fits what you typed, then compares those picks by title and author. If more than half of the sites that picked something landed on the same book, that book is used, and the other sites are then checked for it too. If no book gets more than half, the lookup stops and shows you the choices.
+3. Each site that has the agreed book is asked for its similar books. All sites are searched at the same time, and then fetched at the same time, but each site only gets one request at a time.
+4. The results come back as JSON, with each site's list kept separate and in that site's own order. `combine.py` then merges them.
 
 ## How the lists are combined
 
 `combine.py` reads a saved result and asks nothing of the sites.
 
-- **Order.** Books suggested by more sites come first. Among books suggested by the same number of sites, the one listed higher on average comes first. Ratings, genres and so on don't change the order.
-- **The book you asked about** is left out, in the editions that can be recognised, and each one removed is listed.
-- **A TasteDive list** that shares no title with another site is left out, and that is reported.
-- **Nothing else is dropped.** Box sets, study guides, other books by the same author and other languages all stay.
-- **Details** (ratings, readers, series, year, genres and so on) are shown for each site separately, never blended.
-- **Rating standing** is the one blended number: how a book's ratings compare with other books on the same site, averaged over Goodreads, Hardcover and Audible (Audible's story rating, so narration doesn't count). 90% means rated higher than 90% of the books seen on those sites. It is blank when none of the three rates the book.
+- Books suggested by more sites come first. Among books suggested by the same number of sites, the one listed higher on average comes first. Ratings, genres and so on don't change the order.
+- The book you asked about is left out, in the editions that can be recognised, and each one removed is listed.
+- A TasteDive list that shares no title with another site is left out, and that is reported.
+- Nothing else is dropped. Box sets, study guides, other books by the same author and other languages all stay.
+- Ratings, readers, series, year, genres and other details are shown for each site separately.
+- Rating standing, the one blended number, says how a book's ratings compare with other books on the same site, averaged over Goodreads, Hardcover and Audible (using Audible's story rating, so narration doesn't count). 90% means rated higher than 90% of the books seen on those sites. It is blank when none of the three rates the book.
 
 ### Where the merging goes wrong
 
-The sites share no ID number for a book, so entries are matched by comparing titles and author names as text. That fails in two ways:
+Entries from different sites are matched by comparing titles and author names as text, so:
 
 - **One book appears twice.** One site writes `Dune: House Atreides`, putting the series name first, and another writes just `House Atreides`. They stay two entries, each credited with only some of the sites, so both rank lower than the book should.
 - **Two books become one.** Sites often leave off a subtitle, so `Title` and `Title: Subtitle` by the same author are treated as one book when only one longer title fits and no site lists both. If the longer one is really a different book, such as a follow-up, it is folded into the original and its sites are counted for the wrong book.
@@ -134,8 +134,6 @@ python3 resolve.py "Dune" -a "Frank Herbert" > result.json
 python3 combine.py result.json > combined.json
 ```
 
-Use the two halves to feed another program, or to combine a saved result again without asking the sites.
-
 ## When the sites don't agree
 
 The lookup stops, shows each site's candidates, and prints what to add to your command to choose one:
@@ -153,7 +151,7 @@ python3 recommend.py "Gone" -a "Michael Grant" --pick goodreads=<id>
 | `disagreement` | No book has a majority; nothing was fetched | 2 |
 | `failed` | No site found the book, or a `--pick` id was not found | 1 |
 
-Agreement is not proof: every site may favour a famous book when you meant an obscure one with the same title.
+Even with `agreed`, check the title and author: every site may favour a famous book when you meant an obscure one with the same title.
 
 ## The sites
 
@@ -169,7 +167,7 @@ Agreement is not proof: every site may favour a famous book when you meant an ob
 
 The counts are for lookups where the site found the book.
 
-**TasteDive needs care.** It never says who wrote a book, so it can't vote, and its list is matched on title alone. Such a list is marked `matched_on_title_only`, and `shared_with_others` counts how many of its titles another site also suggests. When that is 0 it may be about a different book of the same name.
+TasteDive never says who wrote a book, so it can't vote, and its list is matched on title alone. Such a list is marked `matched_on_title_only`, and `shared_with_others` counts how many of its titles another site also suggests. When that is 0 it may be about a different book of the same name.
 
 ## One site on its own
 
@@ -209,7 +207,7 @@ One site's result:
 | `matched_on_title_only`, `shared_with_others` | The title-only warning described above |
 | `results` | The books |
 
-Each book has `rank`, `id`, `title`, `authors`, and then `url`, `language`, `rating`, `ratings_count`, `readers_count`, `series`, `series_position`, `narrators`, `isbns`, `asin`, `description`, `genres`, `alternative_titles`, `year` (first published), `cover_url` and `raw`. A field a site doesn't give is `null`: nothing is guessed or borrowed from another site. `raw` holds what the site sent for that book.
+Each book has `rank`, `id`, `title`, `authors`, and then `url`, `language`, `rating`, `ratings_count`, `readers_count`, `series`, `series_position`, `narrators`, `isbns`, `asin`, `description`, `genres`, `alternative_titles`, `year` (first published), `cover_url` and `raw`. A field a site doesn't give is `null`; it isn't guessed or filled in from another site. `raw` holds what the site sent for that book.
 
 Which details each site fills in for similar books (● nearly always, ◐ sometimes):
 
@@ -266,7 +264,7 @@ Each good reply from a site is saved and used again for `cache_days` (30), so lo
 
 Put a file in `sources/` and a section in `config.yaml`. It is picked up automatically; there is no list to edit. Copy `sources/readow.py`, which is short. Details are in Part 3.
 
-# Part 3: Deep down
+# Part 3: Technical details
 
 ## Code map
 
@@ -331,7 +329,7 @@ Helpers in `sources/common.py`:
 ## Voting and joining (`resolve.py`)
 
 - Each site's `pick_seed` choice is its vote. A site whose candidates name no authors does not vote.
-- Votes with the same title and a shared author are grouped. A short title joins a longer, subtitled one only if all the longer titles it matches are the same, and never if some site lists the short and long titles as two separate books. This stops a series name from swallowing its volumes.
+- Votes with the same title and a shared author are grouped. A short title joins a longer, subtitled one only if all the longer titles it matches are the same, and never if some site lists the short and long titles as two separate books. This keeps a series' volumes from being merged under the series name.
 - The winning group needs more than half of the votes. With only one vote the result is `unconfirmed`.
 - Sites that voted otherwise, or not at all, are then searched for the winner using the longest agreed title, the union of authors and alternative titles, and any entirely different name the voters use. A match that differs only by subtitle is refused when it could be another book.
 - A site without authors joins by exact title only.
@@ -347,9 +345,9 @@ Helpers in `sources/common.py`:
 
 **Goodreads** (`sources/goodreads.py`). GraphQL on an AWS AppSync endpoint: `getSearchSuggestions`, `getSimilarBooks` (paged by `nextPageToken`, with a guard against a repeating token), and `getBook` to name a book given only by `--id`. The key and address are the ones Goodreads' own pages use, collected as described under Collected keys. Search candidates carry no ratings or language, because the search query doesn't ask for them. In our runs its lists held no books by the seed's author.
 
-**Audible** (`sources/audible.py`). `https://api.audible<domain>/1.0/catalog/products` and `.../products/{asin}/sims`, at most 50 per request. Contributors marked as translator, illustrator, editor, foreword writer and the like are not listed as authors. Audible's release date is the audiobook's, so it is deliberately not used as `year`. Some books have an empty similar list.
+**Audible** (`sources/audible.py`). `https://api.audible<domain>/1.0/catalog/products` and `.../products/{asin}/sims`, at most 50 per request. Contributors marked as translator, illustrator, editor, foreword writer and the like are not listed as authors. Audible's release date is the audiobook's, so it isn't used as `year`. Some books have an empty similar list.
 
-**Hardcover** (`sources/hardcover.py`). The official GraphQL API with your token, identifying itself honestly rather than imitating a browser. `search` returns search documents; similar books come from the seed's `cached_similar_book_ids` followed by one request for all of them, kept in the seed list's order. Genres of similar books are the `Genre` group of `cached_tags`; the other groups (moods, content warnings, tags) stay in `raw`. Search results can include summaries and study guides, which the voting rules normally pass over. Documented free limits when we built this: 5,000 requests a day, 60 a minute.
+**Hardcover** (`sources/hardcover.py`). The official GraphQL API with your token, sending its own user agent. `search` returns search documents; similar books come from the seed's `cached_similar_book_ids` followed by one request for all of them, kept in the seed list's order. Genres of similar books are the `Genre` group of `cached_tags`; the other groups (moods, content warnings, tags) stay in `raw`. Search results can include summaries and study guides, which the voting rules normally pass over. Documented free limits when we built this: 5,000 requests a day, 60 a minute.
 
 **LibraryThing** (`sources/librarything.py`). Pages are behind Cloudflare, so they load in Camoufox. Search uses the title only and reads the first page. A work page gives automatic recommendations, then members' picks (`raw.list` says which, and `raw.recommended_by` who). It is read with regular expressions, so a site redesign will break it; the page is then saved under `scratch/raw/`.
 
@@ -399,7 +397,7 @@ python3 -m pytest -q
 ruff check book.py resolve.py combine.py recommend.py replies.py sitekeys.py browser.py sources tests
 ```
 
-The tests run offline. The data in `tests/fixtures/` is real replies and pages from Goodreads, Audible, Hardcover, LibraryThing and whatshouldireadnext, mostly trimmed. TasteDive's test replies are written by hand, readow's replies and whatshouldireadnext's search have no tests of their own, and many tests build small made-up entries to cover odd cases. Passing tests say the code handles replies shaped like those; only a live run shows whether a site still sends that shape.
+The tests run offline. The data in `tests/fixtures/` is real replies and pages from Goodreads, Audible, Hardcover, LibraryThing and whatshouldireadnext, mostly trimmed. TasteDive's test replies are written by hand, readow's replies and whatshouldireadnext's search have no tests of their own, and many tests build small made-up entries to cover odd cases. To check that a site still sends replies shaped like those, do a live run.
 
 `pytest.ini` switches off a globally installed plugin (`asyncio`) that crashes test collection on the development machine.
 
