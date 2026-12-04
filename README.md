@@ -12,8 +12,6 @@ The seven are Goodreads, Audible, Hardcover, LibraryThing, readow, TasteDive and
 
 Each site only knows what its own users do, and their lists differ a lot. In one test, for *Changing Planes* by Ursula K. Le Guin, the sites suggested 239 different titles between them (counted before later matching fixes) and very few appeared on three or more lists. Looking in one place misses most of what is out there.
 
-The long-term goal is really good recommendations for one particular reader.
-
 ## What it does not do yet
 
 Nothing is personal yet: it doesn't know what you have read or how you rated it, so books you have read are still listed. The merging also makes mistakes: the same book can appear twice when sites spell it differently, and now and then two books are merged into one.
@@ -45,6 +43,22 @@ It is developed and tested on Python 3.10.
 
    Each site gets a line as it answers, then the combined list is shown: books suggested by more sites, and higher up their lists, come first. The full list is saved in `results/`, named after the book (here `results/project-hail-mary.md`).
 
+   The end of a real run, cut to the first five books:
+
+   ```
+   7 of 7 sites have Project Hail Mary by Andy Weir (14s).
+    #   Book                   Author          Sites   Rating standing
+   ────────────────────────────────────────────────────────────────────
+    1   The Martian            Andy Weir           4               99%
+    2   Dungeon Crawler Carl   Matt Dinniman       4               95%
+    3   Dark Matter            Blake Crouch        4               75%
+    4   Artemis                Andy Weir           4                6%
+    5   Recursion              Blake Crouch        4               82%
+   Showing 5 of 263 books.
+   ```
+
+   **Sites** is how many of the seven suggested the book. **Rating standing** compares its ratings with other books': 99% means rated higher than 99% of those seen so far.
+
 Giving the author (`-a`) is optional but worth it for common titles. `--all` shows the whole list on screen.
 
 To try random books from NPR's 2011 reader poll of the top 100 science fiction and fantasy books:
@@ -52,8 +66,6 @@ To try random books from NPR's 2011 reader poll of the top 100 science fiction a
 ```
 python3 recommend.py --random 10
 ```
-
-The code is under the [MIT license](LICENSE).
 
 # Part 2: For the interested
 
@@ -77,6 +89,8 @@ The code is under the [MIT license](LICENSE).
 
 ## The `recommend.py` command
 
+This is the one to use. It looks the book up, combines the lists and shows the result as a table.
+
 | Option | Effect |
 |---|---|
 | `-a`, `--author` | Narrow the search by author |
@@ -87,43 +101,57 @@ The code is under the [MIT license](LICENSE).
 
 For each book it saves, in `results/`: the readable list (`.md`), the combined data (`.combined.json`), the raw lookup (`.result.json`) and the detailed messages (`.log`). A later lookup of the same title replaces them.
 
-`resolve.py` and `combine.py` are the two halves on their own; they print JSON, for feeding other programs:
+## `resolve.py` and `combine.py`
+
+`recommend.py` does two jobs that can also be run separately. Both print JSON, for feeding other programs, with messages on stderr.
+
+| Command | Job | Contacts the sites |
+|---|---|---|
+| `resolve.py` | Find the book on every site, vote, and fetch each site's similar books, kept as separate lists | Yes |
+| `combine.py` | Merge a saved result from `resolve.py` into one ranked list, and write a readable copy in `results/` | No |
+| `recommend.py` | Both, with progress and a table instead of JSON | Yes |
 
 ```
 python3 resolve.py "Dune" -a "Frank Herbert" > result.json
 python3 combine.py result.json > combined.json
 ```
 
+Use the two halves to feed another program, or to combine a saved result again without asking the sites.
+
 ## When the sites don't agree
 
-`resolve.py` stops, shows each site's candidates, and prints what to add to your command to choose one:
+The lookup stops, shows each site's candidates, and prints what to add to your command to choose one:
 
 ```
-python3 resolve.py "Gone" --pick goodreads=<id>
+python3 recommend.py "Gone" --pick goodreads=<id>
 ```
 
-`--pick` may be given once per site.
+`--pick` may be given once per site, and works the same on `resolve.py`.
 
-| `status` in the output | Meaning | Exit code |
+| `status` in the saved result | Meaning | Exit code |
 |---|---|---|
 | `agreed` | More than half of the voting sites chose the same book, or you used `--pick` | 0 |
 | `unconfirmed` | Only one site found anything | 0 |
 | `disagreement` | No book has a majority; nothing was fetched | 2 |
 | `failed` | No site found the book, or a `--pick` id was not found | 1 |
 
+With `--random`, the exit code is 1 if any of the books gave no list.
+
 Agreement is not proof: every site may favour a famous book when you meant an obscure one with the same title.
 
 ## The sites
 
-| Site | How it is reached | Key needed | Similar books returned in five test runs | Worth knowing |
+| Site | How it is reached | Key needed | Similar books returned in 21 test lookups | Worth knowing |
 |---|---|---|---|---|
-| Goodreads | Unofficial internal API | A public site key, in `config.yaml` | 63 to 100 | The key has been replaced before |
-| Audible | Public catalogue API | No | 0 to 20 | Lists audiobooks only |
-| Hardcover | Official API | Yours, in `.env` | 100 each | The richest details |
+| Goodreads | Unofficial internal API | A public site key, collected automatically | 34 to 110 | |
+| Audible | Public catalogue API | No | 0 to 45 | Lists audiobooks only |
+| Hardcover | Official API | Yours, in `.env` | 0 to 100, usually 100 | The richest details |
 | LibraryThing | Web pages in a browser | No | 50 to 117 | Slower; also lists films and games, which are filtered out |
-| readow | The endpoints its web page uses | No | 0 to 30 | Searches by title only; the 0 is a book it did not find |
+| readow | The endpoints its web page uses | No | 25 to 30 | Searches by title only |
 | TasteDive | API | Yours, in `.env` | 20 each | Names no authors (see below) |
-| whatshouldireadnext | Search API, then the book page in a browser | A public site key, in `config.yaml` | 5 each | Short lists |
+| whatshouldireadnext | Search API, then the book page in a browser | A public site key, collected automatically | 5 each | Short lists |
+
+The counts are for lookups where the site found the book.
 
 **TasteDive needs care.** It never says who wrote a book, so it can't vote, and its list is matched on title alone. Such a list is marked `matched_on_title_only`, and `shared_with_others` counts how many of its titles another site also suggests. When that is 0 it may be about a different book of the same name.
 
@@ -319,7 +347,7 @@ Helpers in `sources/common.py`:
 
 - Requests to a site are at least `delay_seconds` apart.
 - Goodreads, Audible, readow and TasteDive imitate Chrome through `curl_cffi`. Hardcover and whatshouldireadnext search send their own user agent.
-- There are no retries. A bot check that doesn't clear is an error.
+- The one retry is for a collected key that stops working (see Collected keys). A bot check that doesn't clear is an error.
 - Header values are replaced in every error message; keys sent in a web address (TasteDive) and echoed tokens (Hardcover) are removed too.
 - The Goodreads and whatshouldireadnext keys are public ones those sites send to every visitor; they are collected, not stored in the project. Your own keys live only in `.env`, which git ignores.
 
@@ -369,3 +397,7 @@ The tests run offline. The data in `tests/fixtures/` is real replies and pages f
 ## Known limits
 
 The list of open items, including small bugs we know about, is in [docs/collectors-notes.md](docs/collectors-notes.md).
+
+## License
+
+[MIT](LICENSE).
