@@ -1,6 +1,6 @@
 # book-recs
 
-# Part 1: What this is, and how to start
+# The short version
 
 ## What it does
 
@@ -81,7 +81,7 @@ I've built and tested it on Python 3.10.
 
 If you want the whole list on screen, add `--all`.
 
-# Part 2: How it works
+# The longer version
 
 ## How a lookup works
 
@@ -264,9 +264,9 @@ Good replies from the sites get saved and reused for `cache_days` (30), so looki
 
 ## Adding a site
 
-Put a file in `sources/` and a section in `config.yaml` — it gets picked up automatically, so there's no list to edit. `sources/readow.py` is a short one to copy. Details are in Part 3.
+Put a file in `sources/` and a section in `config.yaml` — it gets picked up automatically, so there's no list to edit. `sources/readow.py` is a short one to copy. Details are in [The nitty-gritty](#the-nitty-gritty).
 
-# Part 3: Technical details
+# The nitty-gritty
 
 ## Code map
 
