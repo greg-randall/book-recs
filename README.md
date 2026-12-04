@@ -4,7 +4,7 @@
 
 ## What it does
 
-You name a book you liked. This asks seven book websites "what else would someone who liked this enjoy?" and turns their answers into one ranked list.
+Give it a book you liked and it asks seven book websites "what else would someone who liked this enjoy?" — then turns their answers into one ranked list.
 
 The seven are Goodreads, Audible, Hardcover, LibraryThing, readow, TasteDive and whatshouldireadnext.
 
@@ -14,7 +14,7 @@ In one test, for *Changing Planes* by Ursula K. Le Guin, the sites suggested 219
 
 ## Quick start
 
-It is developed and tested on Python 3.10.
+I've built and tested it on Python 3.10.
 
 1. Get the code, then install the libraries and the browser used for two of the sites:
 
@@ -25,7 +25,7 @@ It is developed and tested on Python 3.10.
    python3 -m camoufox fetch
    ```
 
-2. Get two free personal keys, one for Hardcover and one for TasteDive. First make your own key file:
+2. Grab two free personal keys — one for Hardcover and one for TasteDive. First make your own key file:
 
    ```
    cp -n .env.example .env
@@ -35,7 +35,7 @@ It is developed and tested on Python 3.10.
 
    1. Sign in or sign up at [hardcover.app](https://hardcover.app).
    2. Go to [your account's Hardcover API page](https://hardcover.app/account/api) (account settings, then Hardcover API) and click **New API Key**.
-   3. Give it a name, pick an expiry, and tick the read permissions only. It needs no write permissions.
+   3. Give it a name, pick an expiry, and tick just the read permissions — it doesn't need to write anything.
    4. Copy the key into `.env` after `HARDCOVER_API_KEY=`.
 
    **TasteDive**
@@ -51,7 +51,7 @@ It is developed and tested on Python 3.10.
    TASTEDIVE_API_KEY=paste-your-tastedive-key-here
    ```
 
-   Keep that file to yourself; git ignores it. You can skip either key: that site is then listed under the results as contributing nothing, and the others still work. If Hardcover stops working later, check whether the key has expired.
+   Keep that file to yourself (git ignores it). You can skip either key — that site just gets listed under the results as contributing nothing, and the others still work. If Hardcover stops working later, check whether the key's expired.
 
 3. Ask about a book:
 
@@ -59,7 +59,7 @@ It is developed and tested on Python 3.10.
    python3 recommend.py "Project Hail Mary" -a "Andy Weir"
    ```
 
-   Each site gets a line as it answers, then the combined list is shown: books suggested by more sites, and higher up their lists, come first. The full list is saved in `results/`, named after the book (here `results/project-hail-mary.md`).
+   You'll see a line for each site as it answers, then the combined list — books suggested by more sites, and higher up their lists, come first. The full list gets saved in `results/`, named after the book (here `results/project-hail-mary.md`).
 
    The end of a real run, cut to the first five books:
 
@@ -75,29 +75,31 @@ It is developed and tested on Python 3.10.
    Showing 5 of 263 books.
    ```
 
-   The Sites column is how many of the seven suggested the book. Rating standing compares its ratings with other books': 99% means rated higher than 99% of those seen so far.
+   The Sites column is how many of the seven suggested the book. Rating standing compares its ratings with other books' — i.e. 99% means it's rated higher than 99% of the books seen so far.
 
-**Always give the author with `-a`.** Many books share a title, and the sites also list study guides, adaptations and other books under similar names, so a title alone can find the wrong book or none at all. `--all` shows the whole list on screen.
+**Always give the author with `-a`.** Lots of books share a title, and the sites also list study guides, adaptations and other books under similar names — so a title alone can find the wrong book, or none at all.
+
+If you want the whole list on screen, add `--all`.
 
 # Part 2: How it works
 
 ## How a lookup works
 
 1. Every site is asked to find the title.
-2. The sites share no ID number for a book, and a search for one title can return sequels, study guides or another book with the same name. So from each site's search results the program picks the entry that best fits what you typed, then compares those picks by title and author. If more than half of the sites that picked something landed on the same book, that book is used, and the other sites are then checked for it too. If no book gets more than half, the lookup stops and shows you the choices.
-3. Each site that has the agreed book is asked for its similar books. All sites are searched at the same time, and then fetched at the same time, but each site only gets one request at a time.
+2. The sites share no ID number for a book, and a search for one title can return sequels, study guides or another book with the same name. So from each site's search results the program picks the entry that best fits what you typed, then compares those picks by title and author. If more than half of the sites that picked something landed on the same book, that's the book, and the other sites get checked for it too. If nothing gets more than half, the lookup stops and shows you the choices.
+3. Each site that has the agreed book is asked for its similar books. All sites are searched at the same time, and then fetched at the same time — though each site only gets one request at a time.
 4. The results come back as JSON, with each site's list kept separate and in that site's own order. `combine.py` then merges them.
 
 ## How the lists are combined
 
-`combine.py` reads a saved result and asks nothing of the sites.
+`combine.py` works from a saved result, so it doesn't bother the sites at all.
 
 - Books suggested by more sites come first. Among books suggested by the same number of sites, the one listed higher on average comes first. Ratings, genres and so on don't change the order.
-- The book you asked about is left out, in the editions that can be recognised, and each one removed is listed.
+- The book you asked about is left out, in the editions that can be recognized, and each one removed is listed.
 - A TasteDive list that shares no title with another site is left out, and that is reported.
 - Nothing else is dropped. Box sets, study guides, other books by the same author and other languages all stay.
 - Ratings, readers, series, year, genres and other details are shown for each site separately.
-- Rating standing, the one blended number, says how a book's ratings compare with other books on the same site, averaged over Goodreads, Hardcover and Audible (using Audible's story rating, so narration doesn't count). 90% means rated higher than 90% of the books seen on those sites. It is blank when none of the three rates the book.
+- Rating standing, the one blended number, says how a book's ratings compare with other books on the same site, averaged over Goodreads, Hardcover and Audible (using Audible's story rating, so narration doesn't count). 90% means rated higher than 90% of the books seen on those sites. It's blank when none of the three rates the book.
 
 ### Where the merging goes wrong
 
@@ -108,7 +110,7 @@ Entries from different sites are matched by comparing titles and author names as
 
 ## The `recommend.py` command
 
-This is the one to use. It looks the book up, combines the lists and shows the result as a table.
+This is the one you want — it looks the book up, combines the lists and shows you a table.
 
 | Option | Effect |
 |---|---|
@@ -121,7 +123,7 @@ For each book it saves, in `results/`: the readable list (`.md`), the combined d
 
 ## `resolve.py` and `combine.py`
 
-`recommend.py` does two jobs that can also be run separately. Both print JSON, for feeding other programs, with messages on stderr.
+`recommend.py` does two jobs you can also run separately. Both print JSON (handy for feeding other programs), with messages on stderr.
 
 | Command | Job | Contacts the sites |
 |---|---|---|
@@ -136,7 +138,7 @@ python3 combine.py result.json > combined.json
 
 ## When the sites don't agree
 
-The lookup stops, shows each site's candidates, and prints what to add to your command to choose one:
+The lookup stops, shows you each site's candidates, and prints what to add to your command to pick one:
 
 ```
 python3 recommend.py "Gone" -a "Michael Grant" --pick goodreads=<id>
@@ -151,7 +153,7 @@ python3 recommend.py "Gone" -a "Michael Grant" --pick goodreads=<id>
 | `disagreement` | No book has a majority; nothing was fetched | 2 |
 | `failed` | No site found the book, or a `--pick` id was not found | 1 |
 
-Even with `agreed`, check the title and author: every site may favour a famous book when you meant an obscure one with the same title.
+Even with `agreed`, take a quick peek at the title and author — every site may favor a famous book when you meant an obscure one with the same title.
 
 ## The sites
 
@@ -167,7 +169,7 @@ Even with `agreed`, check the title and author: every site may favour a famous b
 
 The counts are for lookups where the site found the book.
 
-TasteDive never says who wrote a book, so it can't vote, and its list is matched on title alone. Such a list is marked `matched_on_title_only`, and `shared_with_others` counts how many of its titles another site also suggests. When that is 0 it may be about a different book of the same name.
+TasteDive never says who wrote a book, so it can't vote and its list gets matched on title alone. Such a list is marked `matched_on_title_only`, and `shared_with_others` counts how many of its titles another site also suggests. When that is 0 it may be about a different book of the same name.
 
 ## One site on its own
 
@@ -241,11 +243,11 @@ Everything adjustable is in `config.yaml`, with comments.
 | `cache_days` | How long a saved reply or page is used before the site is asked again |
 | `member_recommendations` | Include LibraryThing members' hand-picked suggestions |
 | `marketing_subtitles` | Subtitles that are only advertising, ignored when comparing titles |
-| `language_aliases` | Fixes for language names that aren't recognised |
+| `language_aliases` | Fixes for language names that aren't recognized |
 
 ## Saved replies
 
-Each good reply from a site is saved and used again for `cache_days` (30), so looking a book up a second time is quick and gives the same lists. A progress line marked `(saved)` came from disk; `(partly saved)` means some requests were sent. `--fresh` (on `recommend.py`, `resolve.py` and each source module) asks the sites again.
+Good replies from the sites get saved and reused for `cache_days` (30), so looking a book up again is quick and gives you the same lists. A progress line marked `(saved)` came from disk; `(partly saved)` means some requests were sent. `--fresh` (on `recommend.py`, `resolve.py` and each source module) asks the sites again.
 
 ## Where files go
 
@@ -262,7 +264,7 @@ Each good reply from a site is saved and used again for `cache_days` (30), so lo
 
 ## Adding a site
 
-Put a file in `sources/` and a section in `config.yaml`. It is picked up automatically; there is no list to edit. Copy `sources/readow.py`, which is short. Details are in Part 3.
+Put a file in `sources/` and a section in `config.yaml` — it gets picked up automatically, so there's no list to edit. `sources/readow.py` is a short one to copy. Details are in Part 3.
 
 # Part 3: Technical details
 
@@ -312,7 +314,7 @@ Helpers in `sources/common.py`:
 
 ## Title and author matching (`book.py`)
 
-**Normalising.** Case is folded; accents are removed from Latin and Greek letters only (in other scripts the marks can change the word); Latin letters such as `ł`, `ø`, `đ` and `æ` are compared as `l`, `o`, `d` and `ae` (using `anyascii`); anything in round or square brackets goes, as does punctuation. All scripts are kept.
+**Normalizing.** Case is folded; accents are removed from Latin and Greek letters only (in other scripts the marks can change the word); Latin letters such as `ł`, `ø`, `đ` and `æ` are compared as `l`, `o`, `d` and `ae` (using `anyascii`); anything in round or square brackets goes, as does punctuation. All scripts are kept.
 
 **Two kinds of noise** are removed from a title before comparing: a trailing series number (`Title, Book 1`), and a subtitle that matches `marketing_subtitles` (`...: A Novel`).
 
@@ -339,7 +341,7 @@ Helpers in `sources/common.py`:
 
 - **Grouping.** Entries sharing an author are one book if they have the same title or an alternative title. A title with its subtitle left off joins a longer one only if a single longer title fits and no site lists the two separately. An entry without authors joins by exact title, only when one book has that title.
 - **Within a site**, several editions count once, at the best position; the others are kept under `other_entries`.
-- **Standing.** Each rating is first pulled toward the site's typical one, `(n × r + m × C) / (n + m)`, where `n` and `r` are the book's count and rating, `C` the mean rating in the pool and `m` the median count. The standing is the share of the pool with a lower adjusted value. The pool leans towards well-liked books, and is small until many lookups have been combined.
+- **Standing.** Each rating is first pulled toward the site's typical one, `(n × r + m × C) / (n + m)`, where `n` and `r` are the book's count and rating, `C` the mean rating in the pool and `m` the median count. The standing is the share of the pool with a lower adjusted value. The pool leans toward well-liked books, and is small until many lookups have been combined.
 
 ## Each source
 
@@ -349,7 +351,7 @@ Helpers in `sources/common.py`:
 
 **Hardcover** (`sources/hardcover.py`). The official GraphQL API with your token, sending its own user agent. `search` returns search documents; similar books come from the seed's `cached_similar_book_ids` followed by one request for all of them, kept in the seed list's order. Genres of similar books are the `Genre` group of `cached_tags`; the other groups (moods, content warnings, tags) stay in `raw`. Search results can include summaries and study guides, which the voting rules normally pass over. Documented free limits when we built this: 5,000 requests a day, 60 a minute.
 
-**LibraryThing** (`sources/librarything.py`). Pages are behind Cloudflare, so they load in Camoufox. Search uses the title only and reads the first page. A work page gives automatic recommendations, then members' picks (`raw.list` says which, and `raw.recommended_by` who). It is read with regular expressions, so a site redesign will break it; the page is then saved under `scratch/raw/`.
+**LibraryThing** (`sources/librarything.py`). Pages are behind Cloudflare, so they load in Camoufox. Search uses the title only and reads the first page. A work page gives automatic recommendations, then members' picks (`raw.list` says which, and `raw.recommended_by` who). It's read with regular expressions, so a site redesign will break it; the page is then saved under `scratch/raw/`.
 
 **readow** (`sources/readow.py`). `/titles/quick/0?tokens=` and `/transformer?id=`. It repeats rows, which are folded by `workId`. It has no lookup by id that we know of, so `--id` searches for the words in the id to find the title.
 
