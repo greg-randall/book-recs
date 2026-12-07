@@ -128,6 +128,7 @@ def _book(product: dict, domain: str, rank: int) -> Book:
         ratings_count=_number(rating.get("num_ratings"), int, "num_ratings", asin),
         series=squash(series.get("title")) or None,
         series_position=_number(series.get("sequence"), float, "series sequence", asin),
+        duration_minutes=_number(product.get("runtime_length_min"), int, "runtime_length_min", asin) or None,
         narrators=None if product.get("narrators") is None else _names(product["narrators"], asin),
         description=(_plain_text(summary, asin) or None) if summary else None,
         genres=_genres(product.get("category_ladders")),

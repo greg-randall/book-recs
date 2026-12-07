@@ -95,6 +95,7 @@ If you want the whole list on screen, add `--all`.
 - A TasteDive list that shares no title with another site is left out, and that is reported.
 - Nothing else is dropped. Box sets, study guides, other books by the same author and other languages all stay.
 - Ratings, readers, series, year, genres and other details are shown for each site separately.
+- Length is the running time of the Audible audiobook. It's blank when Audible didn't suggest the book or gave no length.
 - Rating standing, the one blended number, says how a book's ratings compare with other books on the same site, averaged over Goodreads, Hardcover and Audible (using Audible's story rating, so narration doesn't count). 90% means rated higher than 90% of the books seen on those sites. It's blank when none of the three rates the book.
 
 ### Where the merging goes wrong
@@ -205,7 +206,7 @@ One site's result:
 | `matched_on_title_only`, `shared_with_others` | The title-only warning described above |
 | `results` | The books |
 
-Each book has `rank`, `id`, `title`, `authors`, and then `url`, `language`, `rating`, `ratings_count`, `readers_count`, `series`, `series_position`, `narrators`, `isbns`, `asin`, `description`, `genres`, `alternative_titles`, `year` (first published), `cover_url` and `raw`. A field a site doesn't give is `null`; it isn't guessed or filled in from another site. `raw` holds what the site sent for that book.
+Each book has `rank`, `id`, `title`, `authors`, and then `url`, `language`, `rating`, `ratings_count`, `readers_count`, `series`, `series_position`, `narrators`, `isbns`, `asin`, `description`, `genres`, `alternative_titles`, `year` (first published), `duration_minutes` (of the audiobook), `cover_url` and `raw`. A field a site doesn't give is `null`; it isn't guessed or filled in from another site. `raw` holds what the site sent for that book.
 
 Which details each site fills in for similar books (● nearly always, ◐ sometimes):
 
@@ -219,7 +220,7 @@ Which details each site fills in for similar books (● nearly always, ◐ somet
 | TasteDive | | | | | | ◐ | | |
 | whatshouldireadnext | ● | ● | | | | ● | | ● |
 
-Some details come from only one site: `readers_count` and `year` from Hardcover, `narrators` and `asin` from Audible, and `isbns` from readow.
+Some details come from only one site: `readers_count` and `year` from Hardcover, `narrators`, `asin` and `duration_minutes` from Audible, and `isbns` from readow.
 
 Search candidates differ somewhat: for example LibraryThing's carry readers and star ratings, which its recommendation lists don't.
 

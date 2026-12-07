@@ -143,7 +143,7 @@ def test_full_product_maps():
         rank=1, id="B01L082HJ2", asin="B01L082HJ2", title="We Are Legion (We Are Bob)",
         authors=["Dennis E. Taylor"], url="https://www.audible.com/pd/B01L082HJ2", language="en",
         rating=4.670225850240974, ratings_count=109763, series="Bobiverse", series_position=1.0,
-        narrators=["Ray Porter"], description=book.description,
+        narrators=["Ray Porter"], description=book.description, duration_minutes=raw["runtime_length_min"],
         genres=["Science Fiction & Fantasy", "Science Fiction", "First Contact", "Hard Science Fiction"],
         cover_url="https://m.media-amazon.com/images/I/51yMirAE25L._SL500_.jpg", raw=raw)
     assert isinstance(book.series_position, float)

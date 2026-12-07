@@ -209,6 +209,14 @@ def standing_scales(pool: dict) -> dict:
     return scales
 
 
+def duration_text(minutes: int | None) -> str:
+    """'16h 10m', or '' if there is no duration."""
+    if not minutes:
+        return ""
+    hours, rest = divmod(minutes, 60)
+    return f"{hours}h {rest:02}m" if hours else f"{rest}m"
+
+
 def _site_entry(site: str, books: list[Book], scale) -> dict:
     """What one site said about a book, from its best-placed entry; its other entries for the book are kept."""
     books = sorted(books, key=lambda b: b.rank)
@@ -242,6 +250,7 @@ def _combined_book(members: list[tuple[str, Book]], scales: dict) -> dict:
         "site_count": len(sites),
         "average_position": mean(s["position"] for s in sites.values()),
         "rating_standing": round(mean(standings)) if standings else None,
+        "duration_minutes": sites.get("audible", {}).get("duration_minutes"),
         "sites": sites,
     }
 
@@ -285,6 +294,8 @@ def _site_line(site: str, entry: dict) -> str:
     if "series" in entry:
         number = f" #{entry['series_position']:g}" if "series_position" in entry else ""
         parts.append(f"series {entry['series']}{number}")
+    if "duration_minutes" in entry:
+        parts.append(f"length {duration_text(entry['duration_minutes'])}")
     for key in ("year", "language"):
         if key in entry:
             parts.append(f"{key} {entry[key]}")
@@ -315,12 +326,12 @@ def readable(combined: dict) -> str:
         if found:
             lines += ["", f"## {title}", ""] + [f"- {item}" for item in found]
     lines += ["", f"## All {len(combined['books'])} books", "",
-              "| # | Book | Author | Sites | Standing | Positions |", "|---|---|---|---|---|---|"]
+              "| # | Book | Author | Sites | Standing | Length | Positions |", "|---|---|---|---|---|---|---|"]
     for b in combined["books"]:
         positions = ", ".join(f"{site} {entry['position']}" for site, entry in b["sites"].items())
         standing = "" if b["rating_standing"] is None else f"{b['rating_standing']}%"
         lines.append(f"| {b['rank']} | {_cell(b['title'])} | {_cell(', '.join(b['authors']))} | {b['site_count']} "
-                     f"| {standing} | {positions} |")
+                     f"| {standing} | {duration_text(b['duration_minutes'])} | {positions} |")
     lines += ["", "## Details"]
     for b in combined["books"]:
         lines += ["", f"### {b['rank']}. {b['title']}, {', '.join(b['authors']) or 'author not given'}", ""]

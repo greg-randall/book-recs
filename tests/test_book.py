@@ -14,7 +14,7 @@ def test_book_dict_has_every_field():
     assert list(b("T", "A").to_dict()) == [
         "rank", "id", "title", "authors", "url", "language", "rating", "ratings_count", "readers_count",
         "series", "series_position", "narrators", "isbns", "asin", "description", "genres", "alternative_titles",
-        "year", "cover_url", "raw"]
+        "year", "duration_minutes", "cover_url", "raw"]
     assert b("T", "A").to_dict()["rating"] is None and b("T", "A").to_dict()["raw"] == {}
 
 

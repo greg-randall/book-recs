@@ -38,6 +38,7 @@ class Book:
     genres: list[str] | None = None
     alternative_titles: list[str] | None = None
     year: int | None = None  # first published
+    duration_minutes: int | None = None  # of the audiobook
     cover_url: str | None = None
     raw: dict = field(default_factory=dict)
 

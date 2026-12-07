@@ -51,12 +51,12 @@ def show_list(screen: Console, combined: dict, shown: int | None) -> None:
     books = combined["books"][:shown]
     table = Table(box=box.SIMPLE_HEAD, show_edge=False)
     for heading, side in (("#", "right"), ("Book", "left"), ("Author", "left"), ("Sites", "right"),
-                          ("Rating standing", "right")):
+                          ("Rating standing", "right"), ("Length", "right")):
         table.add_column(heading, justify=side, overflow="fold")
     for b in books:
         standing = "" if b["rating_standing"] is None else f"{b['rating_standing']}%"
         table.add_row(str(b["rank"]), escape(b["title"]), escape(", ".join(b["authors"])), str(b["site_count"]),
-                      standing)
+                      standing, combine.duration_text(b["duration_minutes"]))
     screen.print(table)
     screen.print(f"Showing {len(books)} of {len(combined['books'])} books.", highlight=False)
     show_missing(screen, combined["sources"])
